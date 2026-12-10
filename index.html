@@ -181,6 +181,63 @@ footer a{color:var(--gold)}
 #toast.show{transform:translate(-50%,0)}
 #toast b{color:var(--gold)}
 
+/* ---------- Interactive panels ---------- */
+button.hcell{background:none;border:0;cursor:pointer;color:inherit;font:inherit;border-radius:.6rem}
+button.hcell:hover{background:rgba(255,255,255,.1)}
+.btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.ghost{background:transparent}
+.row-btns{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}
+.row-btns .count{font-size:.8rem;opacity:.75;font-variant-numeric:tabular-nums}
+.fact-card{min-height:7rem}
+.fact-t{font-weight:600;font-size:1.05rem;margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem}
+.live-dot{width:.55rem;height:.55rem;border-radius:50%;background:#ff6b4a;flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,74,.6)}70%,100%{box-shadow:0 0 0 .5rem rgba(255,107,74,0)}}
+.lbl{font-size:.72rem;opacity:.78;text-transform:uppercase;letter-spacing:.08em}
+.big{font-size:1.6rem;font-weight:600;margin:.15rem 0}
+.sm{font-size:.82rem;opacity:.85;line-height:1.4}
+.warn{margin-top:.8rem;padding:.55rem .75rem;border-radius:.7rem;background:rgba(226,85,45,.28);border:1px solid rgba(226,85,45,.55);font-size:.85rem;line-height:1.4}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.pack-list{display:grid;gap:.15rem;margin-top:.3rem}
+.chk{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .5rem;border-radius:.7rem;cursor:pointer}
+.chk:hover{background:rgba(255,255,255,.07)}
+.chk input{accent-color:var(--gold);width:1.1rem;height:1.1rem;margin-top:.15rem;flex:none}
+.chk small{display:block;opacity:.75;font-size:.78rem;line-height:1.35}
+.chk input:checked + span b{text-decoration:line-through;opacity:.7}
+.sun-track{position:relative;height:.5rem;border-radius:99px;background:linear-gradient(90deg,#f28c38,#ffd84a 25%,#ffd84a 75%,#c2477a);margin:.5rem .55rem}
+.sun-track i{position:absolute;top:50%;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff1a8;box-shadow:0 0 12px #ffd84a;transform:translate(-50%,-50%)}
+.sun-ends{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85}
+.sky-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
+.moonrow{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;margin-top:.9rem}
+svg.moon{width:4.2rem;height:4.2rem;display:block}
+.meter{height:.45rem;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:.35rem 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#3a8fd6,#F5BF31);border-radius:99px}
+.lab-tabs{display:flex;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap}
+.ltab{border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:999px;padding:.38rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
+.ltab[aria-selected=true]{background:var(--gold);color:#1f2a12;border-color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
+.seg.sm{opacity:1}
+.heat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin-top:.8rem}
+.bars{display:grid;gap:.4rem;margin-top:.4rem}
+.bar{display:grid;grid-template-columns:3.8rem 1fr 3rem;gap:.6rem;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bar b{text-align:right}
+.note{margin:.8rem 0 0;font-size:.76rem;opacity:.75;line-height:1.4}
+.bigbtn{width:100%;border:0;border-radius:1rem;padding:1rem;font-size:1.15rem;font-weight:800;cursor:pointer;transition:transform .1s}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.flash{background:var(--gold);color:#1f2a12}
+.bigbtn.boom{background:#3a4250;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.timer{font-size:2.2rem;font-weight:300;text-align:center;margin:.5rem 0;font-variant-numeric:tabular-nums;min-height:1.25em}
+.result{padding:.7rem .9rem;border-radius:.8rem;line-height:1.45}
+.result.danger{background:rgba(226,85,45,.3);border:1px solid rgba(226,85,45,.6)}
+.result.ok{background:rgba(58,143,214,.25);border:1px solid rgba(58,143,214,.55)}
+.quiz-q{font-size:1.08rem;font-weight:600;margin:.3rem 0 .8rem;line-height:1.4}
+.opts{display:grid;gap:.45rem}
+.opt{text-align:left;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:.8rem;padding:.6rem .85rem;cursor:pointer;font-size:.95rem}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.15)}
+.opt.right{background:rgba(46,160,90,.45);border-color:#4cd18a}
+.opt.wrong{background:rgba(226,85,45,.4);border-color:#ff8a65}
+.opt:disabled{cursor:default}
+
 @media (min-width:1100px){
   main{grid-template-columns:minmax(0,1fr) minmax(26rem,33rem);align-items:start}
   .hero{position:sticky;top:9rem;min-height:auto}
@@ -282,7 +339,10 @@ footer a{color:var(--gold)}
       <div class="card wide"><h2>Next 24 hours</h2><div class="hourly"><div class="hourly-inner" id="hourly"></div></div></div>
       <div class="card"><h2>7-day outlook</h2><div class="daily" id="daily"></div></div>
       <div class="card"><h2>All CAC campuses</h2><div class="compare" id="compare"></div></div>
-      <div class="card wide"><h2>Campus corner</h2><p class="fact" id="fact"></p><div class="fact-foot">Tip: tap the critters. Press <b>1–5</b> to switch campuses.</div></div>
+      <div class="card wide"><h2>Plan your day</h2><div id="plan"></div></div>
+      <div class="card"><h2>Sun, moon &amp; stars</h2><div id="skyinfo"></div></div>
+      <div class="card"><h2>Desert almanac</h2><div id="almanac"></div><div class="fact-foot">Tip: tap the critters and any hour in the forecast. Press <b>1–5</b> to switch campuses.</div></div>
+      <div class="card wide"><h2>Weather lab</h2><div class="lab-tabs" id="labTabs" role="tablist" aria-label="Weather lab tools"></div><div id="lab"></div></div>
     </section>
   </main>
 
@@ -554,7 +614,7 @@ function setOrb(vs, tone){
   let svg;
   if (isNight){
     svg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="mg"><stop offset="55%" stop-color="#fffbe6" stop-opacity=".35"/><stop offset="100%" stop-color="#fffbe6" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="50" cy="50" r="50" fill="url(#mg)"/><circle cx="50" cy="50" r="26" fill="#f4efd8"/><circle cx="42" cy="44" r="5" fill="#ddd6b8"/><circle cx="58" cy="58" r="4" fill="#ddd6b8"/><circle cx="56" cy="40" r="2.5" fill="#ddd6b8"/></svg>`;
+      <circle cx="50" cy="50" r="50" fill="url(#mg)"/><g transform="translate(24 24) scale(.52)">${moonShape(moonInfo(Date.now()).p, '#f4efd8', 'rgba(20,24,60,.6)')}</g></svg>`;
   } else {
     const c = tone === 'golden' ? '#ff9a3c' : tone === 'dusty' ? '#f0b070' : '#ffd84a';
     svg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="sg"><stop offset="40%" stop-color="${c}" stop-opacity=".55"/><stop offset="100%" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
@@ -747,7 +807,7 @@ async function fetchAll(){
   const q = new URLSearchParams({
     latitude: CAMPUSES.map(c => c.lat).join(','), longitude: CAMPUSES.map(c => c.lon).join(','),
     current: 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
-    hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
+    hourly: 'temperature_2m,apparent_temperature,weather_code,precipitation_probability,is_day,uv_index,cloud_cover',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max',
     temperature_unit: 'fahrenheit', wind_speed_unit: 'mph', precipitation_unit: 'inch', timezone: 'America/Phoenix', forecast_days: '7',
   });
@@ -854,7 +914,7 @@ function renderHourly(d){
       <polyline points="${line}" fill="none" stroke="url(#hg)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
     <div class="hrow" style="grid-template-columns:repeat(${n},1fr)">${idx.map((i, k) => {
       const p = h.precipitation_probability[i];
-      return `<div class="hcell ${k===0?'now-h':''}"><span>${k===0 ? 'Now' : fmtHour(pl(h.time[i]))}</span>${icon(h.weather_code[i], h.is_day[i] === 1)}<b>${T(h.temperature_2m[i])}°</b><span class="pp">${p >= 10 ? p + '%' : ''}</span></div>`;
+      return `<button class="hcell ${k===0?'now-h':''}" data-act="hour" data-h="${i}" aria-label="Details for ${k===0 ? 'now' : fmtTime(pl(h.time[i]))}"><span>${k===0 ? 'Now' : fmtHour(pl(h.time[i]))}</span>${icon(h.weather_code[i], h.is_day[i] === 1)}<b>${T(h.temperature_2m[i])}°</b><span class="pp">${p >= 10 ? p + '%' : ''}</span></button>`;
     }).join('')}</div>`;
 }
 function renderDaily(d){
@@ -885,9 +945,310 @@ function render(){
   const vs = visualState(d);
   applyVisuals(vs);
   renderTabs(); renderHero(c, d, vs); renderStats(d); renderHourly(d); renderDaily(d); renderCompare(); renderClock();
-  $('#fact').textContent = c.fact;
+  renderPlan(d); renderSky(d); renderAlmanac(c, d); renderLab();
   document.title = (d ? T(d.current.temperature_2m) + '° · ' : '') + c.short + ' · CAC Weather';
 }
+
+/* ================= Area facts ================= */
+const AREA_FACTS = {
+  'signal-peak': [
+    {t:'Westernmost Civil War battle', b:'About 25 miles south of campus, 3,374-foot Picacho Peak overlooks the site of the Battle of Picacho Pass (April 1862), often called the westernmost battle of the Civil War.'},
+    {t:'A first for preservation', b:'In 1892 Casa Grande Ruins became the first prehistoric and cultural site set aside by the U.S. government.'},
+    {t:'Cotton with a local name', b:'Extra-long-staple Pima cotton is named for the Akimel O\'odham (Pima) farmers who helped grow it at a federal experiment station in nearby Sacaton in the 1910s.'},
+    {t:'Named for a president', b:'Coolidge was founded in 1925 and named after President Calvin Coolidge.'},
+  ],
+  'superstition': [
+    {t:'Weaver\'s Needle', b:'The 4,553-foot spire is named for frontier scout Pauline Weaver and is a favorite landmark for Lost Dutchman treasure hunters.'},
+    {t:'Built by volcanoes', b:'The Superstitions are the eroded remains of an ancient volcanic field, including collapsed calderas. That history is why the cliffs look so rugged.'},
+    {t:'A big backyard', b:'The Superstition Wilderness covers about 160,000 acres of trails, canyons and peaks east of campus.'},
+    {t:'The Apache Trail', b:'Apache Junction is named for the spot where the Apache Trail (State Route 88) meets the highway. The trail was built in the early 1900s to haul supplies for Roosevelt Dam.'},
+  ],
+  'san-tan': [
+    {t:'Saguaro water tanks', b:'A large saguaro can soak up roughly 200 gallons of water in a single storm. Its pleats expand like an accordion to hold it.'},
+    {t:'Arizona\'s state flower', b:'The saguaro blossom is Arizona\'s state flower. The white blooms open at night in May and June and close by the next afternoon.'},
+    {t:'Ancient engineers', b:'The Hohokam dug hundreds of miles of irrigation canals across the Gila and Salt river valleys centuries ago. Some modern canals follow their routes.'},
+    {t:'Teamwork in the sky', b:'Harris\'s hawks hunt in family groups and sometimes perch on each other\'s backs to get a better view.'},
+  ],
+  'maricopa': [
+    {t:'A young city', b:'Maricopa incorporated in 2003, which makes it one of Arizona\'s newest cities.'},
+    {t:'Railroad roots', b:'Southern Pacific rails reached the area around 1879. Amtrak\'s Sunset Limited and Texas Eagle still stop in Maricopa.'},
+    {t:'Neighbors', b:'The Ak-Chin Indian Community borders Maricopa to the south, and the Gila River Indian Community lies to the north.'},
+    {t:'The Five C\'s', b:'Arizona\'s classic economy was summed up as the Five C\'s: copper, cattle, cotton, citrus and climate. Fields around Maricopa still grow cotton.'},
+  ],
+  'aravaipa': [
+    {t:'A river that runs north', b:'The San Pedro River flows north out of Mexico and joins the Gila right at Winkelman. Few rivers in the region run north.'},
+    {t:'Year-round water', b:'Aravaipa Creek flows all year, which is rare in the desert. The Aravaipa Canyon Wilderness covers about 19,400 acres, and visits need a permit.'},
+    {t:'Copper country', b:'Arizona produces about two-thirds of the copper mined in the United States, and the Winkelman and Hayden area has smelted it for more than a century.'},
+    {t:'CAC\'s highest campus', b:'Winkelman sits at about 1,900 feet, higher than any other CAC campus.'},
+  ],
+};
+const GENERAL_FACTS = [
+  {t:'No clock changes', b:'Arizona hasn\'t observed daylight saving time since 1968. The Navajo Nation is the exception.'},
+  {t:'Monsoon season', b:'Since 2008 the National Weather Service has defined Arizona\'s monsoon as June 15 through September 30. "Monsoon" comes from an Arabic word for season.'},
+  {t:'Walls of dust', b:'On July 5, 2011, a haboob rolled across the Phoenix area that was estimated at about 5,000 feet tall and nearly 100 miles wide.'},
+  {t:'Hottest on record', b:'Phoenix hit 122°F on June 26, 1990, the city\'s all-time record high.'},
+  {t:'Why dry heat feels different', b:'Low humidity lets sweat evaporate quickly, which cools you. It also lets temperatures drop 25 to 35 degrees between afternoon and dawn.'},
+  {t:'The smell of rain', b:'That fresh desert-rain smell comes largely from oils on creosote bush leaves that are released when they get wet.'},
+  {t:'Thunder math', b:'Sound travels about a mile every 5 seconds. Count from the flash to the boom and divide by 5 to get the distance in miles. Try it in the Weather lab.'},
+  {t:'Night-shift wildlife', b:'Many desert animals, from kangaroo rats to Gila monsters, beat the summer heat by staying underground during the day.'},
+];
+const TD = f => state.unit === 'F' ? Math.round(f) : Math.round(f*5/9);   // temperature difference
+function liveFacts(d){
+  if (!d) return [];
+  const c = d.current, dd = d.daily, f = [], k = cat(c.weather_code), hum = c.relative_humidity_2m;
+  if (k === 'storm') f.push({t:'Right now: thunderstorms', b:'If you can hear thunder, you are close enough to be struck. Head indoors and wait 30 minutes after the last rumble.', live:true});
+  if (c.wind_gusts_10m >= 35) f.push({t:'Right now: strong gusts', b:'Gusty desert winds can raise blowing dust fast. If visibility drops while driving: pull aside, stay alive.', live:true});
+  if (hum <= 15) f.push({t:'Right now: bone dry', b:`Humidity is ${Math.round(hum)}%. Saguaros cope by opening their pores only at night, when less water escapes.`, live:true});
+  const swing = dd.temperature_2m_max[0] - dd.temperature_2m_min[0];
+  if (swing >= 25) f.push({t:'Today\'s temperature swing', b:`Today spans about ${TD(swing)}° from low to high. Dry desert air lets the day's heat escape quickly after sunset.`, live:true});
+  if (c.temperature_2m >= 100) f.push({t:'Right now: triple digits', b:'Above 100°F, sun-baked pavement can be hot enough to burn skin within seconds. Check the Heat lab before walking a dog.', live:true});
+  if (c.temperature_2m <= 40) f.push({t:'Right now: cold snap', b:'Long hard freezes can damage saguaros, which is one reason they don\'t grow much farther north.', live:true});
+  return f;
+}
+const alm = {campus:null, i:0};
+const almanacList = (c, d) => [...liveFacts(d), {t:`About the ${c.short} campus`, b:c.fact}, ...AREA_FACTS[c.id], ...GENERAL_FACTS];
+function renderAlmanac(c, d){
+  if (alm.campus !== c.id){ alm.campus = c.id; alm.i = 0; }
+  const L = almanacList(c, d); alm.i = ((alm.i % L.length) + L.length) % L.length; const f = L[alm.i];
+  $('#almanac').innerHTML = `<div class="fact-card" aria-live="polite"><div class="fact-t">${f.live ? '<span class="live-dot" title="Based on current weather"></span>' : ''}${esc(f.t)}</div><p class="fact">${esc(f.b)}</p></div>
+    <div class="row-btns"><button class="btn" data-act="fact-prev">‹ Previous</button><button class="btn" data-act="fact-next">Next ›</button><button class="btn ghost" data-act="fact-rand">Surprise me</button><span class="count">${alm.i+1} of ${L.length}</span></div>`;
+}
+
+/* ================= Plan your day ================= */
+const fmtH = ms => fmtTime(ms).replace(':00', '');
+const fmtWind = v => state.unit === 'C' ? Math.round(v*1.609) + ' km/h' : Math.round(v) + ' mph';
+function next24(d){
+  const h = d.hourly, now = nowLocal(d);
+  let s = h.time.findIndex(t => pl(t) + 36e5 > now); if (s < 0) s = 0;
+  return Array.from({length:24}, (_, k) => s + k).filter(i => i < h.time.length);
+}
+const feelAt = (h, i) => (h.apparent_temperature && h.apparent_temperature[i] != null) ? h.apparent_temperature[i] : h.temperature_2m[i];
+function bestWindow(d){
+  const h = d.hourly, idx = next24(d); let best = null;
+  const pen = i => Math.abs(feelAt(h, i) - 72) + (h.precipitation_probability[i] || 0)*.4 + Math.max(0, ((h.uv_index && h.uv_index[i]) || 0) - 7)*4;
+  for (let k = 0; k + 1 < idx.length; k++){
+    const a = idx[k], b = idx[k+1], hr = new Date(pl(h.time[a])).getUTCHours();
+    if (hr < 6 || hr > 20) continue;
+    const sc = pen(a) + pen(b); if (!best || sc < best.sc) best = {sc, a, b};
+  }
+  return best;
+}
+const pack = {key:'', done:new Set()};
+function packItems(d){
+  const dd = d.daily, c = d.current, hi = dd.temperature_2m_max[0], lo = dd.temperature_2m_min[0], uv = dd.uv_index_max[0], pp = dd.precipitation_probability_max[0] ?? 0;
+  const it = [{k:'water', l:'Water bottle', w: hi >= 100 ? `High of ${T(hi)}°. Bring 32 oz or more and refill often.` : hi >= 85 ? `High of ${T(hi)}°. Keep it full.` : 'Stay hydrated between classes.'}];
+  if (uv >= 3) it.push({k:'sunscreen', l:'Sunscreen', w:`UV reaches ${Math.round(uv)} (${uvLabel(uv).toLowerCase()}).`});
+  if (uv >= 6 || hi >= 90) it.push({k:'hat', l:'Hat & sunglasses', w:'Shade for your face and eyes on the walk across campus.'});
+  if (pp >= 30) it.push({k:'umbrella', l:'Umbrella or rain jacket', w:`${pp}% chance of rain today.`});
+  if (lo <= 45) it.push({k:'jacket', l: lo <= 35 ? 'Warm jacket' : 'Hoodie or light jacket', w:`Low of ${T(lo)}°. Mornings and evenings are chilly.`});
+  if (c.relative_humidity_2m <= 20) it.push({k:'balm', l:'Lip balm & lotion', w:`Humidity is only ${Math.round(c.relative_humidity_2m)}%.`});
+  if (c.wind_gusts_10m >= 30) it.push({k:'dust', l:'Sunglasses for blowing dust', w:`Gusts up to ${fmtWind(c.wind_gusts_10m)}.`});
+  return it;
+}
+function packMsg(items){
+  const n = items.filter(x => pack.done.has(x.k)).length;
+  return n === items.length ? 'Packed and ready. Go Vaqueros!' : `${n} of ${items.length} packed`;
+}
+function renderPlan(d){
+  const el = $('#plan');
+  if (!d){ el.innerHTML = '<p class="meta" style="margin:0">Your plan will appear once the weather loads.</p>'; return; }
+  const h = d.hourly, bw = bestWindow(d), idx = next24(d);
+  const key = CAMPUSES[state.idx].id + d.daily.time[0]; if (pack.key !== key){ pack.key = key; pack.done = new Set(); }
+  let best;
+  if (bw){
+    const f = [feelAt(h, bw.a), feelAt(h, bw.b)], uv = Math.max(h.uv_index?.[bw.a] ?? 0, h.uv_index?.[bw.b] ?? 0), rain = Math.max(h.precipitation_probability[bw.a] || 0, h.precipitation_probability[bw.b] || 0);
+    best = `<div class="big">${fmtH(pl(h.time[bw.a]))} – ${fmtH(pl(h.time[bw.b]) + 36e5)}</div>
+      <div class="sm">Feels like ${T(Math.min(...f))}–${T(Math.max(...f))}° · UV ${Math.round(uv)} · rain ${rain}%</div>`;
+  } else best = '<div class="big">Not today</div><div class="sm">No daytime hours left in the next 24 hours.</div>';
+  const hot = idx.reduce((m, i) => feelAt(h, i) > feelAt(h, m) ? i : m, idx[0]);
+  const coldest = idx.reduce((m, i) => feelAt(h, i) < feelAt(h, m) ? i : m, idx[0]);
+  let note = '';
+  if (feelAt(h, hot) >= 95) note = `<div class="warn">Hottest around ${fmtH(pl(h.time[hot]))}, when it will feel like ${T(feelAt(h, hot))}°. Plan indoor time then and keep water handy.</div>`;
+  else if (feelAt(h, coldest) <= 40) note = `<div class="warn" style="background:rgba(58,143,214,.25);border-color:rgba(58,143,214,.55)">Coldest around ${fmtH(pl(h.time[coldest]))}, when it will feel like ${T(feelAt(h, coldest))}°. Layer up for early classes.</div>`;
+  const items = packItems(d);
+  el.innerHTML = `<div class="plan-grid">
+    <div><div class="lbl">Best time to be outside</div>${best}${note}</div>
+    <div><div class="lbl">Vaquero day pack</div><div class="pack-list">${items.map(x => `<label class="chk"><input type="checkbox" id="pack-${x.k}" data-pack="${x.k}" ${pack.done.has(x.k) ? 'checked' : ''}><span><b>${esc(x.l)}</b><small>${esc(x.w)}</small></span></label>`).join('')}</div>
+      <div class="sm" id="packMsg" style="margin-top:.35rem">${packMsg(items)}</div></div></div>`;
+}
+
+/* ================= Sun, moon & stars ================= */
+function moonInfo(ms){
+  const syn = 29.530588853, age = ((((ms - Date.UTC(2000,0,6,18,14))/864e5) % syn) + syn) % syn;
+  const names = [[1.84,'New moon'],[5.53,'Waxing crescent'],[9.22,'First quarter'],[12.91,'Waxing gibbous'],[16.61,'Full moon'],[20.30,'Waning gibbous'],[23.99,'Last quarter'],[27.68,'Waning crescent'],[99,'New moon']];
+  return {age, p:age/syn, illum:(1 - Math.cos(2*Math.PI*age/syn))/2, name:names.find(n => age < n[0])[1]};
+}
+function moonShape(p, lit, dark){
+  const r = 40, k = Math.cos(2*Math.PI*p), rx = Math.abs(k)*r, waxing = p < .5;
+  const d = `M50 ${50-r} A${r} ${r} 0 0 ${waxing ? 1 : 0} 50 ${50+r} A${rx.toFixed(2)} ${r} 0 0 ${(k > 0) === waxing ? 0 : 1} 50 ${50-r}Z`;
+  return `<circle cx="50" cy="50" r="${r}" fill="${dark}"/><path d="${d}" fill="${lit}"/>`;
+}
+const fmtDur = ms => `${Math.floor(ms/36e5)}h ${Math.round(ms%36e5/6e4)}m`;
+function renderSky(d){
+  const el = $('#skyinfo');
+  if (!d){ el.innerHTML = '<p class="meta" style="margin:0">Sunrise, sunset and the stargazing outlook will appear here.</p>'; return; }
+  const dd = d.daily, h = d.hourly, now = nowLocal(d), sr = pl(dd.sunrise[0]), ss = pl(dd.sunset[0]), len = ss - sr;
+  const up = now >= sr && now <= ss;
+  let delta = '';
+  if (dd.sunrise[1]){ const s = Math.round(((pl(dd.sunset[1]) - pl(dd.sunrise[1])) - len)/1000), a = Math.abs(s);
+    delta = `Tomorrow: ${s >= 0 ? '+' : '−'}${Math.floor(a/60)}m ${a%60}s`; }
+  const moon = moonInfo(Date.now());
+  // Tonight: the next four hours between 8 and 11 PM
+  const night = []; for (let i = next24(d)[0] ?? 0; i < h.time.length && night.length < 4; i++){ const hr = new Date(pl(h.time[i])).getUTCHours(); if (hr >= 20 && hr <= 23) night.push(i); }
+  const cc = h.cloud_cover && night.length ? night.reduce((s, i) => s + (h.cloud_cover[i] || 0), 0)/night.length : null;
+  const score = clamp(Math.round(100 - (cc ?? 20)*.75 - moon.illum*35), 0, 100);
+  const label = score >= 75 ? 'Excellent' : score >= 55 ? 'Good' : score >= 35 ? 'Fair' : 'Poor';
+  const tip = cc != null && cc >= 60 ? `Clouds cover about ${Math.round(cc)}% of the evening sky.`
+    : moon.illum > .75 ? 'A bright moon washes out faint stars. Look for planets and the moon itself.'
+    : moon.illum < .25 ? 'Dark sky. Get away from city lights for the best view.'
+    : `${cc != null ? `About ${Math.round(cc)}% cloud cover this evening. ` : ''}Look up after twilight ends.`;
+  el.innerHTML = `
+    <div class="lbl">${up ? 'Sun is up' : 'Sun is down'}</div>
+    <div class="sun-track">${up ? `<i style="left:${((now - sr)/len*100).toFixed(1)}%"></i>` : ''}</div>
+    <div class="sun-ends"><span>Sunrise ${fmtTime(sr)}</span><span>Sunset ${fmtTime(ss)}</span></div>
+    <div class="sky-grid">
+      <div class="stat"><div class="l">Daylight</div><div class="v">${fmtDur(len)}</div><div class="s">${delta}</div></div>
+      <div class="stat"><div class="l">Golden hour</div><div class="v" style="font-size:1.1rem">${fmtH(ss - 36e5)}–${fmtH(ss)}</div><div class="s">Best light for photos</div></div>
+    </div>
+    <div class="moonrow"><svg class="moon" viewBox="0 0 100 100" aria-hidden="true">${moonShape(moon.p, '#f4efd8', 'rgba(255,255,255,.12)')}</svg>
+      <div><b>${moon.name}</b> · ${Math.round(moon.illum*100)}% lit
+        <div class="lbl" style="margin-top:.5rem">Stargazing tonight: <b style="color:var(--gold)">${label}</b></div>
+        <div class="meter"><i style="width:${score}%"></i></div><div class="sm">${tip}</div></div></div>`;
+}
+
+/* ================= Weather lab ================= */
+const lab = {tab:'heat', heatF:null, sun:true, storm:{t0:null, last:null, log:[]}, quiz:null, tick:null};
+const LAB_TABS = [['heat','Heat lab'],['storm','Storm timer'],['quiz','Desert quiz']];
+function renderLab(){
+  $('#labTabs').innerHTML = LAB_TABS.map(([k,l]) => `<button class="ltab" role="tab" aria-selected="${lab.tab === k}" data-act="lab" data-tab="${k}">${l}</button>`).join('');
+  ({heat:renderHeat, storm:renderStorm, quiz:renderQuiz})[lab.tab]();
+}
+function renderHeat(){
+  const live = state.data?.[state.idx]?.current.temperature_2m;
+  const f = Math.round(clamp(lab.heatF ?? live ?? 105, 30, 125));
+  $('#lab').innerHTML = `
+    <label class="lbl" for="heatRange">Air temperature: <b id="heatVal" style="font-size:1rem;letter-spacing:0"></b> <span id="heatMode"></span></label>
+    <input type="range" id="heatRange" min="30" max="125" value="${f}">
+    <div class="seg" role="group" aria-label="Sun or shade"><button data-act="heat-sun" aria-pressed="${lab.sun}">Full sun</button><button data-act="heat-shade" aria-pressed="${!lab.sun}">Shade or night</button></div>
+    <div id="heatOut"></div>`;
+  updateHeat();
+}
+function updateHeat(){
+  const r = $('#heatRange'); if (!r) return;
+  const f = +r.value, live = state.data?.[state.idx]?.current.temperature_2m;
+  $('#heatVal').textContent = T(f) + '°' + state.unit;
+  $('#heatMode').innerHTML = lab.heatF == null ? (live != null ? '<span class="pill" style="padding:.1rem .5rem">live</span>' : '') : (live != null ? '<button class="linkbtn" data-act="heat-live">use live temperature</button>' : '');
+  const asphalt = lab.sun ? f + clamp((f - 40)*.85, 5, 60) : f + 3;
+  const car = [[10,19],[20,29],[30,34],[60,43]];
+  const paw = asphalt >= 125 ? 'Too hot for paws and bare feet. If you can\'t hold the back of your hand on it for 7 seconds, it\'s too hot.' : 'Probably fine for paws, but test it with the back of your hand first.';
+  $('#heatOut').innerHTML = `
+    <div class="heat-grid">
+      <div class="stat"><div class="l">Asphalt (estimate)</div><div class="v">${T(asphalt)}°</div><div class="s">${asphalt >= 158 ? 'Hot enough to cook an egg (158°F)' : `${TD(158 - asphalt)}° short of cooking an egg`}</div></div>
+      <div class="stat"><div class="l">Paw check</div><div class="s" style="margin-top:.2rem">${paw}</div></div>
+    </div>
+    <div class="lbl" style="margin-top:.9rem">Inside a parked car ${lab.sun ? 'in the sun' : 'in the shade'}</div>
+    <div class="bars">${car.map(([m, dt]) => { const v = f + (lab.sun ? dt : dt*.6);
+      return `<div class="bar"><span>${m} min</span><div class="track"><i style="left:0;width:${clamp((v-30)/(175-30)*100, 3, 100).toFixed(1)}%;background:linear-gradient(90deg,${tempColor(f)},${tempColor(v)})"></i></div><b>${T(v)}°</b></div>`; }).join('')}</div>
+    <p class="note">Sun-parked car values use the average rises measured in parked-car studies (about +19°F after 10 minutes and +43°F after an hour); shade values are a rough estimate. Pavement is a rough estimate too. Never leave kids or pets in a car, even for a minute.</p>`;
+}
+const fmtDist = sec => state.unit === 'C' ? (sec/3).toFixed(1) + ' km' : (sec/5).toFixed(1) + ' mi';
+function stormResult(sec){
+  if (sec > 90) return '<div class="result ok">That was more than 90 seconds, so the thunder probably came from a different flash. Try again with the next one.</div>';
+  return sec < 30
+    ? `<div class="result danger"><b>About ${fmtDist(sec)} away.</b> That's within striking range. Go indoors now and wait 30 minutes after the last thunder.</div>`
+    : `<div class="result ok"><b>About ${fmtDist(sec)} away.</b> Lightning can strike 10 miles from a storm, so keep an eye on it and be ready to head inside.</div>`;
+}
+function renderStorm(){
+  const s = lab.storm, running = s.t0 != null;
+  let trend = '';
+  if (s.log.length >= 2){ const [a, b] = s.log.slice(-2); trend = b < a - 1 ? ' · getting closer' : b > a + 1 ? ' · moving away' : ' · holding steady'; }
+  $('#lab').innerHTML = `
+    <p class="sm" style="margin:0 0 .7rem">See lightning? Tap the button. Tap it again when you hear the thunder, and you'll get the distance.</p>
+    <button class="bigbtn ${running ? 'boom' : 'flash'}" data-act="storm-tap">${running ? 'I heard the thunder' : 'I saw lightning'}</button>
+    <div class="timer" id="stormTimer">${running ? ((performance.now() - s.t0)/1000).toFixed(1) + ' s' : s.last != null ? s.last.toFixed(1) + ' s' : ''}</div>
+    ${running ? '<div class="sm" style="text-align:center">Counting… sound covers about a mile every 5 seconds.</div>' : s.last != null ? stormResult(s.last) : ''}
+    ${s.log.length >= 2 ? `<div class="sm" style="margin-top:.6rem">Recent strikes: ${s.log.slice(-5).map(fmtDist).join(' → ')}${trend}</div>` : ''}`;
+}
+function stormTap(){
+  const s = lab.storm;
+  if (s.t0 == null){
+    s.t0 = performance.now(); if (!reduced) flash();
+    clearInterval(lab.tick); lab.tick = setInterval(() => { const t = $('#stormTimer'); if (!t || lab.storm.t0 == null){ clearInterval(lab.tick); return; } t.textContent = ((performance.now() - lab.storm.t0)/1000).toFixed(1) + ' s'; }, 100);
+  } else {
+    s.last = (performance.now() - s.t0)/1000; s.t0 = null; clearInterval(lab.tick);
+    if (s.last <= 90) s.log.push(s.last);
+  }
+  renderStorm();
+}
+const QUIZ = [
+  {q:'When is Arizona\'s official monsoon season?', o:['July 1 – August 31','June 15 – September 30','May 1 – October 31','Only in August'], a:1, e:'The National Weather Service set June 15 through September 30 in 2008.'},
+  {q:'What is a haboob?', o:['A desert owl','A flash flood','A giant wall of dust','A heat wave'], a:2, e:'Haboobs are dust storms pushed ahead of thunderstorms by strong outflow winds.'},
+  {q:'You count 15 seconds between a flash and its thunder. About how far away was the lightning?', o:['1 mile','3 miles','15 miles','30 miles'], a:1, e:'Sound travels about a mile every 5 seconds, and 15 ÷ 5 = 3 miles.'},
+  {q:'Since what year has Arizona skipped daylight saving time?', o:['1918','1968','1999','It never has'], a:1, e:'Arizona has stayed on standard time since 1968. The Navajo Nation does observe daylight saving time.'},
+  {q:'What is Phoenix\'s all-time record high?', o:['115°F','118°F','122°F','127°F'], a:2, e:'Phoenix reached 122°F on June 26, 1990.'},
+  {q:'Pima cotton is named for the people who helped grow it near which Pinal County town?', o:['Sacaton','Florence','Kearny','Eloy'], a:0, e:'Akimel O\'odham (Pima) farmers helped develop it at a federal station in Sacaton.'},
+  {q:'Which landmark overlooks what\'s often called the westernmost battle of the Civil War?', o:['Weaver\'s Needle','Picacho Peak','Camelback Mountain','Mount Lemmon'], a:1, e:'The Battle of Picacho Pass was fought in April 1862.'},
+  {q:'About how much does a parked car heat up in its first 10 minutes on a hot day?', o:['2°F','8°F','19°F','50°F'], a:2, e:'Studies measured about +19°F after 10 minutes and about +43°F after an hour.'},
+  {q:'What is Arizona\'s state flower?', o:['Desert marigold','Ocotillo bloom','Saguaro blossom','Prickly pear bloom'], a:2, e:'The saguaro blossom opens at night in May and June.'},
+  {q:'Which river flows north to meet the Gila at Winkelman?', o:['Salt River','Verde River','San Pedro River','Colorado River'], a:2, e:'The San Pedro flows north from Mexico and joins the Gila at Winkelman.'},
+  {q:'About how much water can a large saguaro soak up in one storm?', o:['2 gallons','20 gallons','200 gallons','2,000 gallons'], a:2, e:'Its pleated trunk expands to store roughly 200 gallons.'},
+  {q:'Why does 100°F in Arizona feel cooler than 100°F in Houston?', o:['The air is thinner','Low humidity lets sweat evaporate','Arizona thermometers read high','There is always a breeze'], a:1, e:'Dry air speeds up evaporation, and evaporation cools your skin.'},
+];
+const QUIZ_LEN = 5;
+function newQuiz(){
+  const order = QUIZ.map((_, i) => i).sort(() => Math.random() - .5).slice(0, QUIZ_LEN);
+  lab.quiz = {order, i:0, score:0, picked:null};
+}
+function renderQuiz(){
+  if (!lab.quiz) newQuiz();
+  const z = lab.quiz;
+  if (z.i >= z.order.length){
+    const msg = z.score === QUIZ_LEN ? 'Perfect score! You\'re a true desert expert.' : z.score >= 3 ? 'Nice work, Vaquero.' : 'The desert has plenty more to teach. Try another round.';
+    $('#lab').innerHTML = `<div class="big">${z.score} of ${QUIZ_LEN}</div><p class="sm" style="margin:.2rem 0 .9rem">${msg}</p><button class="btn" data-act="quiz-new">Play another round</button>`;
+    return;
+  }
+  const q = QUIZ[z.order[z.i]], done = z.picked != null;
+  $('#lab').innerHTML = `
+    <div class="lbl">Question ${z.i+1} of ${QUIZ_LEN} · score ${z.score}</div>
+    <div class="quiz-q">${esc(q.q)}</div>
+    <div class="opts">${q.o.map((o, j) => `<button class="opt ${done && j === q.a ? 'right' : ''} ${done && j === z.picked && j !== q.a ? 'wrong' : ''}" data-act="quiz-pick" data-o="${j}" ${done ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${done ? `<p class="sm" style="margin:.8rem 0">${z.picked === q.a ? '<b>Correct!</b> ' : '<b>Not quite.</b> '}${esc(q.e)}</p><button class="btn" data-act="quiz-next">${z.i + 1 < QUIZ_LEN ? 'Next question' : 'See my score'}</button>` : ''}`;
+}
+
+/* ================= Interactive panel events ================= */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, d = state.data?.[state.idx];
+  switch (act){
+    case 'fact-prev': alm.i--; renderAlmanac(CAMPUSES[state.idx], d); break;
+    case 'fact-next': alm.i++; renderAlmanac(CAMPUSES[state.idx], d); break;
+    case 'fact-rand': { const n = almanacList(CAMPUSES[state.idx], d).length; let j; do { j = Math.floor(Math.random()*n); } while (n > 1 && j === alm.i); alm.i = j; renderAlmanac(CAMPUSES[state.idx], d); break; }
+    case 'lab': lab.tab = b.dataset.tab; renderLab(); break;
+    case 'heat-sun': lab.sun = true; renderHeat(); break;
+    case 'heat-shade': lab.sun = false; renderHeat(); break;
+    case 'heat-live': lab.heatF = null; renderHeat(); break;
+    case 'storm-tap': stormTap(); break;
+    case 'quiz-pick': { const z = lab.quiz; if (z.picked != null) break; z.picked = +b.dataset.o; if (z.picked === QUIZ[z.order[z.i]].a) z.score++; renderQuiz(); break; }
+    case 'quiz-next': lab.quiz.i++; lab.quiz.picked = null; renderQuiz(); if (lab.quiz.i >= QUIZ_LEN && lab.quiz.score === QUIZ_LEN) vaqueros(); break;
+    case 'quiz-new': newQuiz(); renderQuiz(); break;
+    case 'hour': {
+      if (!d) break; const h = d.hourly, i = +b.dataset.h;
+      const bits = [`<b>${fmtTime(pl(h.time[i]))}</b> · ${T(h.temperature_2m[i])}°${state.unit}`, `feels like ${T(feelAt(h, i))}°`, esc(describe(h.weather_code[i], h.is_day[i] === 1)).toLowerCase()];
+      if (h.uv_index) bits.push(`UV ${Math.round(h.uv_index[i])}`);
+      bits.push(`rain ${h.precipitation_probability[i] ?? 0}%`);
+      if (h.cloud_cover) bits.push(`clouds ${Math.round(h.cloud_cover[i])}%`);
+      showToast(bits.join(' · ')); break;
+    }
+  }
+});
+document.addEventListener('input', e => { if (e.target.id === 'heatRange'){ lab.heatF = +e.target.value; updateHeat(); } });
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.pack; if (!k) return;
+  e.target.checked ? pack.done.add(k) : pack.done.delete(k);
+  const d = state.data?.[state.idx]; if (!d) return;
+  const items = packItems(d); $('#packMsg').textContent = packMsg(items);
+  if (items.every(x => pack.done.has(x.k)) && e.target.checked) vaqueros();
+});
 
 /* ================= Interaction ================= */
 function select(i, fromTour = false){

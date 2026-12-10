@@ -21,7 +21,11 @@ To host it, copy `index.html` and `snapshot.js` to any static web server (GitHub
 - Sky, sun and moon follow the real time of day, including Arizona sunsets and starry nights.
 - Weather effects: rain, monsoon lightning, snow, haboob dust and heat shimmer.
 - Critters you can tap: roadrunner, tumbleweeds, a CAC hot-air balloon, a hawk and bats.
-- Current conditions, a 24-hour chart, a 7-day outlook and an all-campus comparison.
+- Current conditions, a 24-hour chart (tap any hour for details), a 7-day outlook and an all-campus comparison.
+- **Plan your day:** the most comfortable 2-hour window in the next 24 hours, heat or cold warnings, and a day-pack checklist built from the forecast.
+- **Sun, moon & stars:** daylight bar, daylight length and tomorrow's change, golden hour, the real moon phase (also shown in the night scene), and a stargazing score for tonight.
+- **Desert almanac:** a fact carousel for each campus area (Picacho Peak, Casa Grande Ruins, Weaver's Needle, the San Pedro River and more), plus live facts based on current conditions.
+- **Weather lab:** a heat calculator for pavement and parked-car temperatures, a lightning-distance storm timer, and a desert weather quiz.
 - **Sky FX** menu to preview Monsoon, Haboob, Snow Day and other effects.
 - **Tour** button rotates campuses every 15 seconds for lobby displays. Add `?tour=1` to the URL to start it automatically.
 - °F/°C switch, keys **1–5** to change campus, **V** for a Go Vaqueros confetti burst.
