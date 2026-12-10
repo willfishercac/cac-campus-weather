@@ -1,0 +1,3 @@
+# Local Claude settings and the generated Claude Artifact build
+.claude/
+artifact/
