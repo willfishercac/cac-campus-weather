@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAC Campus Weather</title>
 <meta name="description" content="Live weather for every Central Arizona College campus.">
-<meta name="theme-color" content="#066E3C">
+<meta name="theme-color" content="#006f3b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* CAC brand */
-  --green:#066E3C; --green-dk:#04492a; --gold:#F5BF31;
-  --glass:rgba(6,24,16,.50); --glass-brd:rgba(255,255,255,.16);
-  --radius:1.2rem;
+  /* CAC brand, from the CAC Design System (measured on centralaz.edu) */
+  --green:#006f3b; --green-dk:#006232; --green-deep:#003f24; --gold:#f9b725; --maroon:#672111; --ink:#262a25;
+  --display:"Open Sans",Helvetica,Arial,sans-serif; --ui:"Alegreya Sans","Open Sans",sans-serif;
+  --glass:#054231db; --glass-brd:transparent; /* the design system's hero-overlay */
 }
 *{box-sizing:border-box}
 /* Fluid base size: phones -> laptops -> 4K signage */
 html{font-size:clamp(14px, .42vw + 11px, 30px);-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Outfit,system-ui,"Segoe UI",Roboto,sans-serif;color:#fff;background:#0b1030;min-height:100dvh;overflow-x:hidden}
-button{font:inherit;color:inherit}
+body{margin:0;font-family:var(--display);color:#fff;background:#0b1030;min-height:100dvh;overflow-x:hidden}
+button,select{font:inherit;color:inherit}
+button,select,.ctl,.pill,.lbl,.kicker,.stat .l,.card h2,footer{font-family:var(--ui);font-variant-numeric:lining-nums}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* ---------- Background layers ---------- */
@@ -81,59 +82,59 @@ canvas.layer{width:100%;height:100%}
 
 /* ---------- App shell ---------- */
 .app{position:relative;z-index:10;display:flex;flex-direction:column;min-height:100dvh}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#04492a}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#003f24}
 :root{--gut-l:max(clamp(1rem,3vw,3rem),env(safe-area-inset-left,0px));--gut-r:max(clamp(1rem,3vw,3rem),env(safe-area-inset-right,0px));color-scheme:dark}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
-  padding-block:.6rem;padding-left:var(--gut-l);padding-right:var(--gut-r);
-  background:linear-gradient(90deg,rgba(6,110,60,.94),rgba(4,73,42,.88));border-bottom:3px solid var(--gold);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.brand{display:flex;align-items:center;gap:.75rem;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.badge{width:2.7rem;height:2.7rem;border-radius:.7rem;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:1rem;letter-spacing:-.02em;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
-.brand-text b{display:block;font-weight:800;font-size:1.05rem;line-height:1.1}
-.brand-text small{display:block;color:var(--gold);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
+  padding-right:var(--gut-r);
+  background:var(--green);border-bottom:6px solid var(--gold);
+}
+.brand{display:flex;align-items:center;gap:1.1rem;background:var(--green-deep);border:0;padding:.85rem 1.4rem .85rem var(--gut-l);cursor:pointer;text-align:left}
+.brand img{height:2.3rem;width:auto;display:block}
+.brand-text{font-weight:800;font-size:1.15rem;line-height:1.1;padding:.5rem 0 .5rem 1.1rem;border-left:2px solid var(--gold);white-space:nowrap}
 .controls{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-.ctl{border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);border-radius:999px;padding:.45rem .85rem;cursor:pointer;font-weight:600;font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center}
+.ctl{border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);border-radius:0;padding:.45rem .85rem;cursor:pointer;font-weight:600;font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center}
 .ctl:hover{background:rgba(0,0,0,.3)}
-.ctl[aria-pressed=true]{background:var(--gold);color:#1f2a12;border-color:var(--gold)}
-.seg{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden}
+.ctl[aria-pressed=true]{background:var(--gold);color:#262a25;border-color:var(--gold)}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:0;overflow:hidden}
 .seg button{border:0;background:transparent;padding:.45rem .7rem;font-weight:600;font-size:.85rem;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--gold);color:#1f2a12}
+.seg button[aria-pressed=true]{background:var(--gold);color:#262a25}
 select.ctl{appearance:none;-webkit-appearance:none;padding-right:1.8rem;background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 1rem) 55%,calc(100% - .7rem) 55%;background-size:.3rem .3rem;background-repeat:no-repeat}
 select.ctl option{color:#111}
 
 nav.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-block:.9rem .4rem;padding-left:var(--gut-l);padding-right:var(--gut-r);scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  padding:.55rem 1rem;border-radius:999px;font-weight:600;cursor:pointer;display:flex;gap:.55rem;align-items:center;transition:background .2s,transform .2s}
+.tab{font-size:1.05rem;flex:0 0 auto;border:4px solid var(--green);background:var(--green);
+  padding:.55rem 1rem;border-radius:0;font-weight:600;cursor:pointer;display:flex;gap:.55rem;align-items:center;transition:background .2s,transform .2s}
 .tab:hover{transform:translateY(-1px)}
 .tab .t{opacity:.85;font-weight:400}
-.tab[aria-selected=true]{background:var(--gold);color:#1f2a12;border-color:var(--gold)}
+.tab[aria-selected=true]{background:var(--gold);color:var(--ink);border-color:var(--green-dk)}
 
 main{flex:1;display:grid;gap:clamp(1rem,2vw,2rem);padding-block:0 1.5rem;padding-left:var(--gut-l);padding-right:var(--gut-r);grid-template-columns:minmax(0,1fr)}
-.hero{min-height:56dvh;padding-top:1.2rem;text-shadow:0 2px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}
+.hero{min-height:56dvh;padding-top:1.2rem}
+.hero-panel{background:var(--glass);border-left:12px solid var(--gold);padding:clamp(1rem,1.5vw,2rem) clamp(1.2rem,2vw,2.4rem);width:fit-content;max-width:min(100%,40rem)}
 .kicker{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--gold)}
-.hero h1{margin:.2rem 0 0;font-size:clamp(2rem,5vw,4.6rem);line-height:1;font-weight:800;letter-spacing:-.02em}
+.hero h1{margin:.2rem 0 0;font-size:clamp(1.8rem,3.3vw,4rem);line-height:1;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
 .now{display:flex;align-items:center;gap:clamp(.6rem,2vw,2rem);flex-wrap:wrap;margin-top:.4rem}
-.temp{font-size:clamp(5.5rem,15vw,12rem);font-weight:300;line-height:.95;letter-spacing:-.05em}
+.temp{font-size:clamp(4.6rem,7.6vw,8.5rem);font-weight:300;line-height:.95;letter-spacing:-.05em}
 .temp sup{font-size:.4em;vertical-align:.95em;margin-left:.05em;letter-spacing:0}
 .cond-wrap .ico{width:clamp(3.2rem,6vw,6rem);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
 .cond{font-size:clamp(1.3rem,2.4vw,2.2rem);font-weight:600}
 .hilo{opacity:.92;margin-top:.15rem}
-.quip{max-width:34rem;font-size:1.12rem;line-height:1.45;margin:1rem 0 .6rem;padding:.8rem 1rem;border-left:4px solid var(--gold);background:rgba(0,0,0,.25);border-radius:0 .8rem .8rem 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.quip{max-width:34rem;font-size:1.12rem;line-height:1.45;margin:.7rem 0 .5rem;padding:.6rem 1rem;border-left:4px solid var(--gold);background:rgba(0,0,0,.25);border-radius:0;}
 .pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0}
-.pill{font-size:.82rem;padding:.3rem .7rem;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);text-shadow:none}
-.pill.preview{background:var(--gold);color:#1f2a12;border-color:var(--gold);font-weight:600}
+.pill{font-size:.82rem;padding:.3rem .7rem;border-radius:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2)}
+.pill.preview{background:var(--gold);color:#262a25;border-color:var(--gold);font-weight:600}
 .meta{font-size:.85rem;opacity:.9;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
 .linkbtn{background:none;border:0;padding:0;color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
 
 .panel{display:grid;gap:1rem;align-content:start;grid-template-columns:minmax(0,1fr);min-width:0}
 .panel>.card{min-width:0}
-.card{background:var(--glass);border:1px solid var(--glass-brd);border-radius:var(--radius);padding:1rem 1.15rem;
-  backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.card{background:var(--glass);border:1px solid var(--glass-brd);border-radius:0;padding:1rem 1.15rem;
+  }
 .card h2{margin:0 0 .75rem;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
 .card h2 span{color:rgba(255,255,255,.7);letter-spacing:.04em;text-transform:none;font-weight:400}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem}
-.stat{background:rgba(255,255,255,.07);border-radius:.85rem;padding:.65rem .8rem;min-width:0}
+.stat{background:rgba(255,255,255,.07);border-radius:0;padding:.65rem .8rem;min-width:0}
 .stat .l{font-size:.72rem;opacity:.78;text-transform:uppercase;letter-spacing:.08em}
 .stat .v{font-size:1.45rem;font-weight:600;margin-top:.1rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
 .stat .s{font-size:.78rem;opacity:.8}
@@ -147,7 +148,7 @@ main{flex:1;display:grid;gap:clamp(1rem,2vw,2rem);padding-block:0 1.5rem;padding
 .hcell .ico{width:1.9rem;height:1.9rem}
 .hcell b{font-size:.98rem}
 .hcell .pp{color:#8fd3ff;font-size:.72rem;min-height:1em}
-.hcell.now-h{background:rgba(245,191,49,.18);border-radius:.6rem}
+.hcell.now-h{background:rgba(249,183,37,.18);border-radius:0}
 
 .daily{display:grid;gap:.15rem}
 .drow{display:grid;grid-template-columns:4.2rem 2.1rem 2.6rem 2.4rem 1fr 2.4rem;align-items:center;gap:.5rem;padding:.38rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -155,36 +156,37 @@ main{flex:1;display:grid;gap:clamp(1rem,2vw,2rem);padding-block:0 1.5rem;padding
 .drow .ico{width:1.9rem;height:1.9rem}
 .drow .pp{color:#8fd3ff;font-size:.78rem}
 .drow .lo{opacity:.75;text-align:right}
-.track{height:.45rem;border-radius:99px;background:rgba(255,255,255,.12);position:relative}
-.track i{position:absolute;top:0;bottom:0;border-radius:99px}
+.track{height:.45rem;border-radius:0;background:rgba(255,255,255,.12);position:relative}
+.track i{position:absolute;top:0;bottom:0;border-radius:0}
 
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.2rem,1fr));gap:.55rem}
-.cmp{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:.85rem;padding:.6rem .7rem;cursor:pointer;text-align:left;display:grid;gap:.1rem;position:relative;transition:transform .15s,background .15s}
+.cmp{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);border-radius:0;padding:.6rem .7rem;cursor:pointer;text-align:left;display:grid;gap:.1rem;position:relative;transition:transform .15s,background .15s}
 .cmp:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
 .cmp.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .cmp .n{font-size:.78rem;opacity:.85}
 .cmp .tt{font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:.3rem}
 .cmp .ico{width:1.6rem;height:1.6rem}
-.cmp .tag{position:absolute;top:-.55rem;right:.5rem;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .45rem;border-radius:99px}
+.cmp .tag{position:absolute;top:-.55rem;right:.5rem;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:.12rem .45rem;border-radius:0}
 .tag.hot{background:#e2552d}.tag.cool{background:#3a8fd6}
 .fact{line-height:1.5;margin:0}
 .fact-foot{margin-top:.7rem;font-size:.82rem;opacity:.8}
 
 footer{padding-block:1rem 1.2rem;padding-left:var(--gut-l);padding-right:var(--gut-r);font-size:.78rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;
-  background:linear-gradient(0deg,rgba(4,73,42,.92),rgba(4,73,42,.6));border-top:2px solid var(--gold)}
+  background:var(--green-deep)}
+.band{height:3rem;background:var(--green) repeat-x left center/auto 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='72'%3E%3Cpath d='M0 48L20 20L40 48L60 20L80 48' fill='none' stroke='%23f9b725' stroke-width='7'/%3E%3Cpath d='M20 46l7 7l-7 7l-7-7ZM60 46l7 7l-7 7l-7-7Z' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");border-top:6px solid var(--gold)}
 footer a{color:var(--gold)}
-.err{background:rgba(160,30,30,.55);border:1px solid rgba(255,120,120,.5);padding:.7rem 1rem;border-radius:.8rem;margin-top:.8rem;max-width:34rem;text-shadow:none}
+.err{background:rgba(160,30,30,.55);border:1px solid rgba(255,120,120,.5);padding:.7rem 1rem;border-radius:0;margin-top:.8rem;max-width:34rem}
 .skel{opacity:.55}
 
-#toast{position:fixed;left:50%;bottom:max(1.2rem,env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,150%);max-width:min(92vw,34rem);
-  background:var(--green);border:2px solid var(--gold);border-radius:1rem;padding:.8rem 1.1rem;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,1.4,.4,1);font-size:.95rem;line-height:1.4}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:max(1.2rem,env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,150%);visibility:hidden;max-width:min(92vw,34rem);
+  background:var(--green);border:2px solid var(--gold);border-radius:0;padding:.8rem 1.1rem;transition:transform .35s cubic-bezier(.2,1.4,.4,1),visibility .35s;font-size:.95rem;line-height:1.4}
+#toast.show{transform:translate(-50%,0);visibility:visible}
 #toast b{color:var(--gold)}
 
 /* ---------- Interactive panels ---------- */
-button.hcell{background:none;border:0;cursor:pointer;color:inherit;font:inherit;border-radius:.6rem}
+button.hcell{background:none;border:0;cursor:pointer;color:inherit;font:inherit;border-radius:0}
 button.hcell:hover{background:rgba(255,255,255,.1)}
-.btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:999px;padding:.4rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
+.btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:0;padding:.4rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
 .btn:hover{background:rgba(255,255,255,.2)}
 .btn.ghost{background:transparent}
 .row-btns{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}
@@ -196,25 +198,25 @@ button.hcell:hover{background:rgba(255,255,255,.1)}
 .lbl{font-size:.72rem;opacity:.78;text-transform:uppercase;letter-spacing:.08em}
 .big{font-size:1.6rem;font-weight:600;margin:.15rem 0}
 .sm{font-size:.82rem;opacity:.85;line-height:1.4}
-.warn{margin-top:.8rem;padding:.55rem .75rem;border-radius:.7rem;background:rgba(226,85,45,.28);border:1px solid rgba(226,85,45,.55);font-size:.85rem;line-height:1.4}
+.warn{margin-top:.8rem;padding:.55rem .75rem;border-radius:0;background:rgba(226,85,45,.28);border:1px solid rgba(226,85,45,.55);font-size:.85rem;line-height:1.4}
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
 .pack-list{display:grid;gap:.15rem;margin-top:.3rem}
-.chk{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .5rem;border-radius:.7rem;cursor:pointer}
+.chk{display:flex;gap:.6rem;align-items:flex-start;padding:.4rem .5rem;border-radius:0;cursor:pointer}
 .chk:hover{background:rgba(255,255,255,.07)}
 .chk input{accent-color:var(--gold);width:1.1rem;height:1.1rem;margin-top:.15rem;flex:none}
 .chk small{display:block;opacity:.75;font-size:.78rem;line-height:1.35}
 .chk input:checked + span b{text-decoration:line-through;opacity:.7}
-.sun-track{position:relative;height:.5rem;border-radius:99px;background:linear-gradient(90deg,#f28c38,#ffd84a 25%,#ffd84a 75%,#c2477a);margin:.5rem .55rem}
+.sun-track{position:relative;height:.5rem;border-radius:0;background:linear-gradient(90deg,#f28c38,#ffd84a 25%,#ffd84a 75%,#c2477a);margin:.5rem .55rem}
 .sun-track i{position:absolute;top:50%;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff1a8;box-shadow:0 0 12px #ffd84a;transform:translate(-50%,-50%)}
 .sun-ends{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85}
 .sky-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.8rem}
 .moonrow{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;margin-top:.9rem}
 svg.moon{width:4.2rem;height:4.2rem;display:block}
-.meter{height:.45rem;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:.35rem 0}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,#3a8fd6,#F5BF31);border-radius:99px}
+.meter{height:.45rem;border-radius:0;background:rgba(255,255,255,.12);overflow:hidden;margin:.35rem 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#3a8fd6,#f9b725);border-radius:0}
 .lab-tabs{display:flex;gap:.4rem;margin-bottom:.9rem;flex-wrap:wrap}
-.ltab{border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:999px;padding:.38rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
-.ltab[aria-selected=true]{background:var(--gold);color:#1f2a12;border-color:var(--gold)}
+.ltab{border:1px solid rgba(255,255,255,.25);background:transparent;border-radius:0;padding:.38rem .9rem;cursor:pointer;font-weight:600;font-size:.85rem}
+.ltab[aria-selected=true]{background:var(--gold);color:#262a25;border-color:var(--gold)}
 input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
 .seg.sm{opacity:1}
 .heat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem;margin-top:.8rem}
@@ -222,17 +224,17 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
 .bar{display:grid;grid-template-columns:3.8rem 1fr 3rem;gap:.6rem;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
 .bar b{text-align:right}
 .note{margin:.8rem 0 0;font-size:.76rem;opacity:.75;line-height:1.4}
-.bigbtn{width:100%;border:0;border-radius:1rem;padding:1rem;font-size:1.15rem;font-weight:800;cursor:pointer;transition:transform .1s}
+.bigbtn{width:100%;border:0;border-radius:0;padding:1rem;font-size:1.15rem;font-weight:800;cursor:pointer;transition:transform .1s}
 .bigbtn:active{transform:scale(.98)}
-.bigbtn.flash{background:var(--gold);color:#1f2a12}
+.bigbtn.flash{border:4.8px solid var(--green-dk);background:var(--gold);color:#262a25}
 .bigbtn.boom{background:#3a4250;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
 .timer{font-size:2.2rem;font-weight:300;text-align:center;margin:.5rem 0;font-variant-numeric:tabular-nums;min-height:1.25em}
-.result{padding:.7rem .9rem;border-radius:.8rem;line-height:1.45}
+.result{padding:.7rem .9rem;border-radius:0;line-height:1.45}
 .result.danger{background:rgba(226,85,45,.3);border:1px solid rgba(226,85,45,.6)}
 .result.ok{background:rgba(58,143,214,.25);border:1px solid rgba(58,143,214,.55)}
 .quiz-q{font-size:1.08rem;font-weight:600;margin:.3rem 0 .8rem;line-height:1.4}
 .opts{display:grid;gap:.45rem}
-.opt{text-align:left;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:.8rem;padding:.6rem .85rem;cursor:pointer;font-size:.95rem}
+.opt{text-align:left;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);border-radius:0;padding:.6rem .85rem;cursor:pointer;font-size:.95rem}
 .opt:hover:not(:disabled){background:rgba(255,255,255,.15)}
 .opt.right{background:rgba(46,160,90,.45);border-color:#4cd18a}
 .opt.wrong{background:rgba(226,85,45,.4);border-color:#ff8a65}
@@ -243,14 +245,18 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
   .hero{position:sticky;top:9rem;min-height:auto}
 }
 @media (min-width:1900px){
-  main{grid-template-columns:minmax(0,1fr) minmax(40rem,56rem)}
+  main{grid-template-columns:minmax(0,1fr) minmax(40rem,48rem)}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hall{transform:translateX(-170px)} /* keep the campus hall clear of the wider card columns */
   .panel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .panel .wide{grid-column:1/-1}
 }
 @media (max-width:560px){
-  .brand-text small{display:none}
+  .brand{width:100%;padding-block:.6rem}.brand img{height:1.65rem}.brand-text{font-size:1rem;padding-left:.8rem}.controls{margin-left:var(--gut-l);padding-bottom:.5rem}
+  .hero-panel{padding:1.1rem}
   .drow{grid-template-columns:3.4rem 1.8rem 2.2rem 2.2rem 1fr 2.2rem;gap:.35rem}
-  .hero{min-height:50dvh}
+  header.top{padding-right:0}
+  .hero{min-height:74dvh}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}
@@ -289,10 +295,10 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
   <div class="critter tw" style="--delay:-4s"><div class="b"><svg viewBox="0 0 100 100" class="twsvg"></svg></div></div>
   <div id="balloon" class="critter" title="CAC hot-air balloon">
     <svg viewBox="0 0 100 140">
-      <path d="M50 5 C80 5 95 30 92 52 C88 78 62 92 56 102 H44 C38 92 12 78 8 52 C5 30 20 5 50 5Z" fill="#066E3C"/>
-      <path d="M50 5 C62 5 69 30 67 52 C65 78 57 92 54 102 H46 C43 92 35 78 33 52 C31 30 38 5 50 5Z" fill="#F5BF31"/>
+      <path d="M50 5 C80 5 95 30 92 52 C88 78 62 92 56 102 H44 C38 92 12 78 8 52 C5 30 20 5 50 5Z" fill="#006f3b"/>
+      <path d="M50 5 C62 5 69 30 67 52 C65 78 57 92 54 102 H46 C43 92 35 78 33 52 C31 30 38 5 50 5Z" fill="#f9b725"/>
       <path d="M50 5 C54 5 56 30 55 52 C54 78 51 92 50.5 102 H49.5 C49 92 46 78 45 52 C44 30 46 5 50 5Z" fill="#ffffff" opacity=".9"/>
-      <text x="50" y="58" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#066E3C">CAC</text>
+      <text x="50" y="58" text-anchor="middle" font-family="Open Sans,sans-serif" font-weight="800" font-size="15" fill="#006f3b">CAC</text>
       <path d="M44 102 L42 119 M56 102 L58 119" stroke="#5a3d22" stroke-width="1.5"/>
       <rect x="40" y="118" width="20" height="14" rx="2" fill="#8a5a2b"/>
     </svg>
@@ -307,8 +313,8 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
 <div class="app">
   <header class="top">
     <button class="brand" id="brand" title="Go Vaqueros!">
-      <span class="badge">CAC</span>
-      <span class="brand-text"><b>Central Arizona College</b><small>Campus Weather · Go Vaqueros</small></span>
+      <img src="assets/cac-logo-on-dark.png" width="788" height="113" alt="Central Arizona College">
+      <span class="brand-text">Campus Weather</span>
     </button>
     <div class="controls">
       <div class="seg" role="group" aria-label="Temperature unit">
@@ -333,7 +339,7 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
   <nav class="tabs" id="tabs" role="tablist" aria-label="Campuses"></nav>
 
   <main>
-    <section class="hero" id="hero" aria-live="polite"></section>
+    <section class="hero"><div class="hero-panel" id="hero" aria-live="polite"></div></section>
     <section class="panel">
       <div class="card wide"><h2>Right now <span id="localClock"></span></h2><div class="stats" id="stats"></div></div>
       <div class="card wide"><h2>Next 24 hours</h2><div class="hourly"><div class="hourly-inner" id="hourly"></div></div></div>
@@ -346,6 +352,7 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
     </section>
   </main>
 
+  <div class="band" aria-hidden="true"></div>
   <footer>
     <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) · Refreshes every 10 minutes</span>
     <span>Arizona time (MST) · We don't do daylight saving 😎 · Go Vaqueros!</span>
@@ -409,7 +416,7 @@ function cat(code){
   return 'rain';
 }
 const describe = (code, day) => (code <= 1 && day) ? (code === 0 ? 'Sunny' : 'Mostly sunny') : (DESC[code] || 'Weather');
-const SUN_I = `<circle cx="32" cy="32" r="11" fill="#F5BF31"/><g stroke="#F5BF31" stroke-width="3.2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="8" x2="32" y2="14" transform="rotate(${a} 32 32)"/>`).join('')}</g>`;
+const SUN_I = `<circle cx="32" cy="32" r="11" fill="#f9b725"/><g stroke="#f9b725" stroke-width="3.2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="8" x2="32" y2="14" transform="rotate(${a} 32 32)"/>`).join('')}</g>`;
 const MOON_I = `<path d="M40 14a17 17 0 1 0 10 28 14 14 0 0 1-10-28z" fill="#eee8c8"/>`;
 const CLOUD_I = (f, dx=0, dy=0) => `<path transform="translate(${dx} ${dy})" d="M20 48h26a10 10 0 0 0 1-20 13 13 0 0 0-25-3 10 10 0 0 0-2 23z" fill="${f}"/>`;
 function icon(code, day = true){
@@ -422,12 +429,12 @@ function icon(code, day = true){
     case 'fog': g = CLOUD_I('#dfe4ea', 0, -6) + `<g stroke="#dfe4ea" stroke-width="3" stroke-linecap="round"><line x1="14" y1="50" x2="50" y2="50"/><line x1="18" y1="57" x2="46" y2="57"/></g>`; break;
     case 'rain': g = CLOUD_I('#dfe4ea', 0, -6) + `<g stroke="#6fc3ff" stroke-width="3" stroke-linecap="round"><line x1="24" y1="47" x2="21" y2="56"/><line x1="33" y1="47" x2="30" y2="58"/><line x1="42" y1="47" x2="39" y2="56"/></g>`; break;
     case 'snow': g = CLOUD_I('#eef1f5', 0, -6) + `<g fill="#fff"><circle cx="23" cy="52" r="2.6"/><circle cx="33" cy="57" r="2.6"/><circle cx="43" cy="52" r="2.6"/></g>`; break;
-    case 'storm': g = CLOUD_I('#8a93a3', 0, -6) + `<path d="M34 42 l-7 11 h6 l-4 10 l11-14 h-6 l4-7z" fill="#F5BF31"/>`; break;
+    case 'storm': g = CLOUD_I('#8a93a3', 0, -6) + `<path d="M34 42 l-7 11 h6 l-4 10 l11-14 h-6 l4-7z" fill="#f9b725"/>`; break;
   }
   return `<svg class="ico" viewBox="0 0 64 64" aria-hidden="true">${g}</svg>`;
 }
 function tempColor(f){
-  const stops = [[25,[124,196,255]],[50,[143,227,176]],[72,[245,191,49]],[92,[240,138,60]],[112,[224,65,43]]];
+  const stops = [[25,[124,196,255]],[50,[143,227,176]],[72,[249,183,37]],[92,[240,138,60]],[112,[224,65,43]]];
   if (f <= stops[0][0]) return `rgb(${stops[0][1]})`;
   for (let i = 1; i < stops.length; i++){
     if (f <= stops[i][0]){ const [a,ca] = stops[i-1], [b,cb] = stops[i], t = (f-a)/(b-a);
@@ -437,22 +444,31 @@ function tempColor(f){
 }
 
 /* ================= Scene art ================= */
-const PALETTES = {
-  day:    {far:'#a9a4c8',mid:'#b97a55',near:'#8f6243',ground:'#d8b07a',ground2:'#c99c63',plant:'#2f6b3a',shrub:'#6f7f3a',rock:'#c0603c',rock2:'#9b4a2e',water:'#4fa3d1',field:'#6d9b3a',cotton:'#f5f1e6',bldg:'#ecdfc6',win:'#5f8aa6',tree:'#5f8f3a'},
-  golden: {far:'#8a6aa0',mid:'#a3506a',near:'#6d3a4f',ground:'#b9744f',ground2:'#9e5f44',plant:'#2c4a33',shrub:'#5a4f35',rock:'#c4553a',rock2:'#8b3a30',water:'#e39a6a',field:'#7a7a3a',cotton:'#f2d6c4',bldg:'#dcab8a',win:'#ffcf8a',tree:'#6a6a30'},
-  night:  {far:'#2d2b55',mid:'#25234a',near:'#1c1a3b',ground:'#1b1a35',ground2:'#16152d',plant:'#10202a',shrub:'#1d2330',rock:'#33274a',rock2:'#2a2040',water:'#3a4f8a',field:'#1f2a33',cotton:'#4a4a6a',bldg:'#3a3658',win:'#ffd76a',tree:'#1a2a24'},
-  grey:   {far:'#8d93a3',mid:'#7d6f6a',near:'#5f5550',ground:'#a3907a',ground2:'#8f7e6b',plant:'#2f4a36',shrub:'#56603f',rock:'#8f5f4d',rock2:'#74493b',water:'#6f8796',field:'#56704a',cotton:'#d8d8d0',bldg:'#c8c0b0',win:'#8fa3b0',tree:'#4f6a40'},
-  dusty:  {far:'#c59a6a',mid:'#b07a4a',near:'#8f5f3a',ground:'#c99a62',ground2:'#b78750',plant:'#5a5a35',shrub:'#7a6a3a',rock:'#b5714a',rock2:'#96583a',water:'#a08a6a',field:'#8a8a4a',cotton:'#e0c9a0',bldg:'#d6b88e',win:'#9c8a6a',tree:'#7a7a40'},
+// The "paper desert" palette from the CAC Desert Daze film: every color is mixed from the CAC brand green, gold, maroon, ink and blue.
+const PAPER = {
+  far:'#b8b9ac', mid:'#d5ab71', midlit:'#eac37b', hill:'#b1a872', near:'#f3cf86', ground:'#fce1a3', ground2:'#ecc16f',
+  plant:'#006f3b', plant2:'#006232', plantlit:'#4b8534', shrub:'#708f31', tree:'#789230', field:'#708f31', water:'#5f97bb', cotton:'#fffbf2',
+  rock:'#ad691b', rock2:'#904b17', wood:'#542417', paper:'#fffbf2', stucco:'#f5e3c4', stucco2:'#ddba8b', tile:'#904b17',
+  copper:'#965217', straw:'#bf7b1d', steel:'#bdd4e3', rust:'#ad691b', rustlit:'#d39020', lawn:'#708f31', win:'#245069', arch:'#ddba8b',
 };
+// Each time of day or weather is a wash laid over the same paper: [color, strength].
+const WASH = {day:['#ffffff',0], golden:['#c8602c',.28], night:['#14283a',.7], grey:['#7d8792',.36], dusty:['#b5793a',.5]};
+const hexRgb = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const PALETTES = Object.fromEntries(Object.entries(WASH).map(([tone, [c, s]]) => {
+  const w = hexRgb(c), p = {};
+  for (const k in PAPER) p[k] = `rgb(${hexRgb(PAPER[k]).map((v,i) => Math.round(v + (w[i]-v)*s)).join(',')})`;
+  if (tone === 'night' || tone === 'golden') p.win = p.arch = '#fcd787'; // lamps on
+  return [tone, p];
+}));
 const SKIES = {
-  day:        'linear-gradient(180deg,#1f74cf 0%,#4fa2e6 40%,#9fd3f3 75%,#e7f2f2 100%)',
-  dawn:       'linear-gradient(180deg,#24326e 0%,#6b5a9a 30%,#e47d6a 62%,#f9c88b 100%)',
-  dusk:       'linear-gradient(180deg,#1f1b5e 0%,#5b3a8a 25%,#c2477a 50%,#f2843a 75%,#fcd16b 100%)',
-  night:      'linear-gradient(180deg,#05081f 0%,#0f1640 45%,#2a2558 100%)',
-  nightCloudy:'linear-gradient(180deg,#14172a 0%,#23263c 60%,#35344a 100%)',
-  overcast:   'linear-gradient(180deg,#6f7d8c 0%,#9aa6b2 50%,#c9d0d6 100%)',
-  storm:      'linear-gradient(180deg,#1d222c 0%,#3a4250 45%,#5f6570 80%,#8a7d6e 100%)',
-  haboob:     'linear-gradient(180deg,#9a6a3a 0%,#b98448 40%,#d3a264 75%,#e0b67a 100%)',
+  day:        'linear-gradient(180deg,#8fb7cf 0%,#a3c3d7 30%,#fdecc6 78%)',
+  dawn:       'linear-gradient(180deg,#6f9dbd 0%,#c9c3b4 38%,#f6cf8e 68%,#f9b725 100%)',
+  dusk:       'linear-gradient(180deg,#2f5674 0%,#8f7a78 36%,#dd8f43 66%,#f9b725 100%)',
+  night:      'linear-gradient(180deg,#0d1a24 0%,#1a3344 50%,#2f5a70 100%)',
+  nightCloudy:'linear-gradient(180deg,#151d22 0%,#26353d 60%,#3a4b52 100%)',
+  overcast:   'linear-gradient(180deg,#8796a0 0%,#b4bfc4 50%,#e0dccd 100%)',
+  storm:      'linear-gradient(180deg,#262a25 0%,#3b4a53 45%,#66706f 80%,#8f8468 100%)',
+  haboob:     'linear-gradient(180deg,#9c6526 0%,#bd8237 40%,#d7a353 75%,#e6bd75 100%)',
 };
 
 const pts = p => p.map(q => q.join(' ')).join(' L');
@@ -463,41 +479,66 @@ function smooth(p){
   const l = p[p.length-1]; return d + ` L${l[0]} ${l[1]} L${l[0]} 900 Z`;
 }
 const sridge = (p, v) => `<path d="${smooth(p)}" style="fill:var(--${v})"/>`;
+// A paper saguaro: fat rounded arms, the trunk half in light and half in shade.
 function saguaro(x, b, h, w = 14, flip = false){
-  const s = flip ? -1 : 1;
-  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--plant)">
-    <path d="M${x} ${b} V${b-h}" stroke-width="${w}"/>
-    <path d="M${x} ${b-h*.52} h${-s*w*1.3} v${-h*.27}" stroke-width="${w*.7}"/>
-    <path d="M${x} ${b-h*.38} h${s*w*1.2} v${-h*.22}" stroke-width="${w*.66}"/></g>`;
+  const arms = [
+    '<path d="M-22 -150 H-70 Q-96 -150 -96 -176 V-230"/><path d="M22 -110 H64 Q90 -110 90 -136 V-200"/>',
+    '<path d="M-22 -120 H-60 Q-86 -120 -86 -146 V-196"/><path d="M22 -186 H60 Q86 -186 86 -212 V-256"/>',
+    '<path d="M22 -170 H74 Q100 -170 100 -196 V-262"/>'][h < 100 ? 2 : flip ? 1 : 0];
+  return `<g transform="translate(${x} ${b}) scale(${(h/330).toFixed(3)})"><g fill="none" stroke-width="36" stroke-linecap="round" style="stroke:var(--plant)">${arms}</g>
+    <path d="M-28 0 V-300 Q-28 -330 0 -330 Q28 -330 28 -300 V0 Z" style="fill:var(--plant)"/><path d="M4 0 V-330 Q28 -328 28 -300 V0 Z" style="fill:var(--plant2)"/>
+    <path d="M-13 -8 V-306 M14 -8 V-306" fill="none" stroke-width="4" opacity=".6" style="stroke:var(--plantlit)"/></g>`;
 }
-const bush = (x, b, r) => `<g style="fill:var(--shrub)"><circle cx="${x}" cy="${b-r*.6}" r="${r}"/><circle cx="${x-r*.9}" cy="${b-r*.3}" r="${r*.7}"/><circle cx="${x+r*.9}" cy="${b-r*.35}" r="${r*.75}"/></g>`;
-const ground = (y = 815) => `<rect x="-400" y="${y}" width="2400" height="${900-y+10}" style="fill:var(--ground)"/><rect x="-400" y="${y+50}" width="2400" height="60" style="fill:var(--ground2)" opacity=".7"/>`;
-function campusBldg(x, b, s = 1){
-  return `<g transform="translate(${x} ${b}) scale(${s})">
-    <rect x="0" y="-56" width="170" height="56" style="fill:var(--bldg)"/>
-    <rect x="60" y="-86" width="50" height="30" style="fill:var(--bldg)"/>
-    <rect x="-10" y="-62" width="190" height="8" style="fill:var(--near)"/>
-    <rect x="56" y="-90" width="58" height="6" style="fill:var(--near)"/>
-    ${[0,1,2,3,4,5].map(i=>`<rect x="${12+i*26}" y="-46" width="16" height="12" rx="2" style="fill:var(--win)"/>`).join('')}
-    <rect x="72" y="-24" width="26" height="24" style="fill:var(--near)"/>
-    <path d="M196 0 V-124" style="stroke:var(--near)" stroke-width="3"/>
-    <g class="flag"><rect x="197" y="-123" width="46" height="28" fill="#066E3C"/><rect x="197" y="-113" width="46" height="7" fill="#F5BF31"/></g>
-  </g>`;
+const bush = (x, b, r) => `<path d="M${x-r*1.7} ${b} q${r*.4} ${-r*1.5} ${r*1.5} ${-r*1.3} q${r*1.5} ${-r*.3} ${r*1.9} ${r*1.3} Z" style="fill:var(--shrub)"/>`;
+const palo = (x, b, s = 1) => `<g transform="translate(${x} ${b}) scale(${s})"><path d="M0 0 Q-8 -40 4 -78 M2 -40 Q24 -60 34 -92 M0 -52 Q-22 -70 -30 -100" fill="none" stroke-width="8" stroke-linecap="round" style="stroke:var(--plantlit)"/>
+    <g style="fill:var(--tree)"><ellipse cx="-26" cy="-112" rx="46" ry="30"/><ellipse cx="30" cy="-110" rx="50" ry="32"/><ellipse cx="4" cy="-134" rx="44" ry="28"/></g></g>`;
+const ground = (y = 815) => `<rect x="-400" y="${y}" width="2400" height="${900-y+10}" style="fill:var(--ground)"/>
+    <g style="fill:var(--ground2)">${Array.from({length:16}, (_, i) => `<ellipse cx="${-60+i*112+(i%3)*22}" cy="${y+24+(i*37)%54}" rx="${12+(i*7)%16}" ry="${3+i%3}"/>`).join('')}</g>
+    <g fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--plantlit)">${Array.from({length:9}, (_, i) => `<path d="M${40+i*190} ${y+34+(i*23)%40} l-6 -16 m6 16 l1 -20 m-1 20 l8 -15"/>`).join('')}</g>`;
+
+/* Campus halls, drawn as in the Desert Daze film. Each stands on y = 0; mid is the middle of its width. */
+const box = (x, y, w, h, v) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--${v})"/>`;
+const shape = (d, v) => `<path d="${d}" style="fill:var(--${v})"/>`;
+const lines = (d, v, w) => `<path d="${d}" fill="none" stroke-width="${w}" stroke-linejoin="round" style="stroke:var(--${v})"/>`;
+const HALLS = {
+  // Stucco arcade with a tiled roof and clock tower
+  clock: {mid:253, art: () => box(0,-150,520,150,'stucco') + box(420,-250,84,250,'stucco') + box(478,-250,26,250,'stucco2')
+    + shape('M-14 -148 l24 -22 H420 V-148 Z','tile') + shape('M408 -250 l54 -34 l54 34 Z','tile')
+    + [0,1,2,3,4].map(i => shape(`M${30+i*78} 0 v-64 a25 25 0 0 1 50 0 v64 Z`,'arch')).join('')
+    + `<circle cx="456" cy="-204" r="22" stroke-width="5" style="fill:var(--paper);stroke:var(--wood)"/>` + lines('M456 -204 v-14 M456 -204 h10','wood',4)},
+  // Folded copper roof
+  fold: {mid:280, art: () => box(0,-132,560,132,'copper') + box(210,-120,180,120,'win') + lines('M270 -120 V0 M330 -120 V0','copper',6)
+    + shape('M-50 -262 L330 -146 v20 L-50 -128 Z','straw') + shape('M330 -146 L440 -208 L610 -150 v20 L440 -178 L330 -126 Z','straw')
+    + lines('M-50 -262 L330 -146 L440 -208 L610 -150','tile',12)},
+  // Long swept white roof over a glass hall
+  sweep: {mid:320, art: () => box(0,-140,200,140,'stucco') + box(200,-104,360,104,'win') + box(560,-92,190,92,'stucco') + box(40,-70,44,70,'stucco2') + box(116,-70,44,70,'stucco2')
+    + lines([0,1,2,3,4].map(i => `M${236+i*76} 0 V${-196+i*16}`).join(' '),'paper',6)
+    + shape('M-130 -290 L580 -124 v18 L-96 -262 Z','paper') + shape('M560 -104 L770 -140 v14 L560 -88 Z','paper')},
+  // Rammed-earth and rusted-steel hall with glass fins
+  fins: {mid:260, art: () => box(-180,-150,180,150,'win') + lines([0,1,2,3,4,5,6,7].map(i => `M${-168+i*22} -150 V0`).join(' '),'paper',5)
+    + box(0,-110,430,110,'ground2') + lines('M0 -74 h430 M0 -38 h430','rustlit',4) + box(0,-186,430,76,'rust') + box(400,-176,300,14,'wood') + lines('M520 0 v-164 M680 0 v-164','wood',8)},
+  // A small adobe arcade
+  adobe: {mid:130, art: () => box(0,-110,260,110,'stucco') + shape('M-12 -108 l20 -20 H252 l20 20 Z','tile') + [0,1,2].map(i => shape(`M${24+i*78} 0 v-50 a27 27 0 0 1 54 0 v50 Z`,'arch')).join('')},
+};
+function campusBldg(kind, cx, b, s = 1, flagX = null){
+  const h = HALLS[kind];
+  return `<g class="${kind === 'adobe' ? '' : 'hall'}">` + (flagX == null ? '' : `<g transform="translate(${flagX} ${b})"><path d="M0 0 V-190" stroke-width="5" style="stroke:var(--wood)"/><g class="flag"><rect x="2" y="-190" width="64" height="40" fill="#006f3b"/><rect x="2" y="-175" width="64" height="10" fill="#f9b725"/></g></g>`)
+    + `<rect x="${(cx-h.mid*s*1.25-8).toFixed(1)}" y="${b-6}" width="${(h.mid*s*2.5+16).toFixed(1)}" height="10" style="fill:var(--lawn)"/><g transform="translate(${(cx-h.mid*s).toFixed(1)} ${b}) scale(${s})">${h.art()}</g></g>`;
 }
 function windmill(x, b){
-  return `<g transform="translate(${x} ${b})" style="stroke:var(--near)" fill="none" stroke-width="4">
+  return `<g transform="translate(${x} ${b})" style="stroke:var(--wood)" fill="none" stroke-width="4">
     <path d="M-22 0 L-4 -150 M22 0 L4 -150 M-16 -50 H16 M-10 -100 H10"/>
-    <g class="windmill-blades">${Array.from({length:12},(_,i)=>`<path d="M0 -155 L0 -190" transform="rotate(${i*30} 0 -155)" stroke-width="6"/>`).join('')}<circle cx="0" cy="-155" r="6" style="fill:var(--near)"/></g>
-    <path d="M6 -155 L46 -150 L46 -162 Z" style="fill:var(--near)"/></g>`;
+    <g class="windmill-blades">${Array.from({length:12},(_,i)=>`<path d="M0 -155 L0 -190" transform="rotate(${i*30} 0 -155)" stroke-width="6"/>`).join('')}<circle cx="0" cy="-155" r="6" style="fill:var(--wood)"/></g>
+    <path d="M6 -155 L46 -150 L46 -162 Z" style="fill:var(--wood)"/></g>`;
 }
 function fence(x0, x1, b){
-  let s = `<g style="stroke:var(--near)" stroke-width="5" stroke-linecap="round">`;
+  let s = `<g style="stroke:var(--wood)" stroke-width="5" stroke-linecap="round">`;
   for (let x = x0; x <= x1; x += 70) s += `<path d="M${x} ${b} V${b-48}"/>`;
   return s + `<path d="M${x0} ${b-38} H${x1} M${x0} ${b-20} H${x1}" stroke-width="3"/></g>`;
 }
 function palm(x, b, h){
   const tx = x + 18, ty = b - h;
-  return `<g style="stroke:var(--plant)" fill="none" stroke-linecap="round"><path d="M${x} ${b} Q${x+4} ${b-h/2} ${tx} ${ty}" stroke-width="9" style="stroke:var(--near)"/>
+  return `<g style="stroke:var(--plant)" fill="none" stroke-linecap="round"><path d="M${x} ${b} Q${x+4} ${b-h/2} ${tx} ${ty}" stroke-width="9" style="stroke:var(--wood)"/>
     ${[-150,-120,-60,-30,-90,-170,-10].map(a=>{const r=a*Math.PI/180, ex=tx+Math.cos(r)*55, ey=ty+Math.sin(r)*22+22;return `<path d="M${tx} ${ty} Q${(tx+ex)/2} ${ty-26} ${ex} ${ey}" stroke-width="7"/>`}).join('')}</g>`;
 }
 const sparkle = (x, y, d) => `<path d="M${x} ${y-9} L${x+2} ${y-2} L${x+9} ${y} L${x+2} ${y+2} L${x} ${y+9} L${x-2} ${y+2} L${x-9} ${y} L${x-2} ${y-2}Z" fill="#ffe27a" opacity="0">${reduced?'':`<animate attributeName="opacity" values="0;0;1;0;0" dur="5s" begin="${d}s" repeatCount="indefinite"/>`}</path>`;
@@ -506,56 +547,63 @@ const SCENES = {
   signal(){
     return ridge([[0,640],[250,630],[420,600],[480,560],[510,505],[530,470],[545,430],[560,445],[568,480],[590,495],[605,470],[622,478],[650,540],[720,590],[900,620],[1200,630],[1600,620]], 'far')
       + ridge([[0,720],[300,700],[560,650],[700,560],[800,470],[850,432],[880,415],[910,430],[960,470],[1060,560],[1200,640],[1400,690],[1600,700]], 'mid')
-      + `<g style="stroke:var(--near)" stroke-width="3" fill="none"><path d="M871 418 L880 330 L889 418 M874 396 h12 M876 374 h8 M878 352 h4"/></g>
+      + shape('M880 415 L850 432 L800 470 L700 560 L560 650 L640 690 L760 600 L830 520 L862 470 Z','midlit') + shape('M545 430 L530 470 L510 505 L480 560 L430 600 L520 590 L540 520 Z','hill')
+      + `<g style="stroke:var(--wood)" stroke-width="3" fill="none"><path d="M871 418 L880 330 L889 418 M874 396 h12 M876 374 h8 M878 352 h4"/></g>
          <circle cx="880" cy="327" r="6" fill="#ff3b3b">${reduced?'':'<animate attributeName="opacity" values="1;1;.1;.1;1" dur="1.6s" repeatCount="indefinite"/>'}</circle>`
       + sridge([[0,800],[200,770],[450,790],[700,762],[1000,785],[1300,760],[1600,790]], 'near')
       + ground(815)
-      + campusBldg(640, 830, .9)
+      + campusBldg('clock', 745, 832, .74, 530)
+      + palo(1060, 834, .8)
       // Casa Grande "Great House" with canopy
-      + `<g transform="translate(1180 832)"><rect x="0" y="-60" width="90" height="60" style="fill:var(--rock)"/><rect x="18" y="-42" width="12" height="16" style="fill:var(--near)"/><rect x="58" y="-42" width="12" height="16" style="fill:var(--near)"/>
-         <g style="stroke:var(--near)" stroke-width="4"><path d="M-20 0 V-92 M110 0 V-92"/></g><path d="M-34 -92 L124 -92 L104 -112 L-14 -112Z" style="fill:var(--near)"/></g>`
-      + saguaro(150, 840, 170, 16) + saguaro(430, 845, 120, 13, true) + saguaro(1000, 835, 95, 11) + saguaro(1420, 848, 150, 15, true) + saguaro(560, 850, 70, 9)
+      + `<g transform="translate(1180 832)"><rect x="0" y="-60" width="90" height="60" style="fill:var(--rock)"/><rect x="18" y="-42" width="12" height="16" style="fill:var(--wood)"/><rect x="58" y="-42" width="12" height="16" style="fill:var(--wood)"/>
+         <g style="stroke:var(--wood)" stroke-width="4"><path d="M-20 0 V-92 M110 0 V-92"/></g><path d="M-34 -92 L124 -92 L104 -112 L-14 -112Z" style="fill:var(--wood)"/></g>`
+      + saguaro(150, 840, 170, 16) + saguaro(430, 845, 120, 13, true) + saguaro(1130, 845, 90, 11) + saguaro(1420, 848, 150, 15, true) + saguaro(500, 862, 70, 9)
       + bush(300, 850, 18) + bush(880, 850, 22) + bush(1320, 860, 16) + bush(1530, 850, 20);
   },
   superstition(){
     const massif = [[0,700],[100,680],[180,600],[230,520],[270,500],[300,450],[350,430],[380,390],[430,380],[460,340],[520,330],[560,355],[600,310],[660,300],[700,330],[740,290],[800,280],[840,300],[880,330],[930,360],[1000,420],[1080,440],[1150,500],[1250,540],[1350,600],[1480,650],[1600,670]];
-    let streaks = ''; for (let x = 180; x <= 1220; x += rand(28,75)) { const top = rand(250,420); streaks += `<path d="M${x.toFixed(0)} ${top.toFixed(0)} L${(x+rand(-14,14)).toFixed(0)} ${(top+rand(140,330)).toFixed(0)}" stroke-width="${rand(3,10).toFixed(1)}"/>`; }
+    let streaks = ''; for (let x = 180; x <= 1220; x += rand(44,84)) { const top = rand(300,430); streaks += `<path d="M${x.toFixed(0)} ${top.toFixed(0)} V${(top+rand(140,300)).toFixed(0)}" stroke-width="${rand(12,26).toFixed(0)}"/>`; }
     return sridge([[0,620],[300,600],[600,630],[900,590],[1200,620],[1600,600]], 'far')
       + `<clipPath id="mclip"><path d="M0 900 L${pts(massif)} L1600 900Z"/></clipPath>`
       + ridge(massif, 'mid')
-      + `<g clip-path="url(#mclip)" style="stroke:var(--rock2)" stroke-linecap="round" opacity=".28">${streaks}</g>`
+      + `<g clip-path="url(#mclip)" style="stroke:var(--midlit)">${streaks}</g>`
       + `<g clip-path="url(#mclip)">${sparkle(520,420,0)}${sparkle(760,370,1.7)}${sparkle(1120,520,3.1)}${sparkle(330,520,4.2)}</g>`
+      + sridge([[0,740],[200,690],[420,650],[640,670],[860,640],[1080,680],[1300,710],[1600,730]], 'hill')
       + ridge([[880,730],[930,600],[950,520],[962,470],[970,430],[978,424],[986,470],[1000,540],[1030,620],[1080,730]], 'rock')
       + sridge([[0,790],[250,760],[520,800],[800,772],[1100,800],[1400,765],[1600,790]], 'near')
       + ground(815)
-      + campusBldg(600, 832, .9)
-      + saguaro(120, 845, 180, 16) + saguaro(330, 840, 130, 13, true) + saguaro(960, 840, 150, 14) + saguaro(1160, 850, 110, 12, true) + saguaro(1380, 845, 175, 16) + saguaro(1530, 850, 90, 11, true)
+      + palo(440, 836, .85)
+      + campusBldg('fold', 750, 832, .62, 525)
+      + saguaro(120, 845, 180, 16) + saguaro(330, 840, 130, 13, true) + saguaro(1040, 846, 150, 14) + saguaro(1160, 850, 110, 12, true) + saguaro(1380, 845, 175, 16) + saguaro(1530, 850, 90, 11, true)
       + bush(470, 852, 20) + bush(1260, 856, 18) + bush(840, 860, 14);
   },
   santan(){
     let s = sridge([[0,640],[400,610],[800,640],[1200,600],[1600,630]], 'far')
       + sridge([[0,720],[100,640],[220,560],[340,520],[460,550],[560,500],[680,450],[800,440],[920,480],[1040,540],[1160,510],[1280,550],[1420,620],[1600,660]], 'mid')
+      + sridge([[0,760],[200,690],[400,660],[620,690],[820,640],[1040,690],[1260,650],[1600,720]], 'hill')
       + sridge([[0,790],[300,770],[600,795],[900,770],[1200,795],[1600,775]], 'near')
       + ground(815)
-      + campusBldg(660, 830, .9)
+      + campusBldg('sweep', 760, 832, .5, 515)
+      + palo(1075, 836, .7)
       + windmill(1250, 838)
       + fence(-20, 420, 880);
-    [[90,845,190,17],[260,835,120,12,1],[520,845,150,14],[960,842,175,16,1],[1100,850,95,10],[1400,846,165,15,1],[1540,850,120,12],[400,860,80,9,1]]
+    [[90,845,190,17],[260,835,120,12,1],[430,845,150,14],[1150,848,120,12,1],[1400,846,165,15,1],[1540,850,120,12],[400,860,80,9,1]]
       .forEach(a => s += saguaro(a[0],a[1],a[2],a[3],!!a[4]));
     return s + bush(1000, 862, 16) + bush(1330, 858, 20) + bush(600, 864, 14);
   },
   maricopa(){
     let rows = ''; for (let x = -1700; x <= 3300; x += 130) rows += `<path d="M800 712 L${x} 900"/>`;
     let cotton = ''; for (let i = 0; i < 70; i++){ const y = 790 + Math.random()*100, x = Math.random()*1600; cotton += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(2+ (y-790)/30).toFixed(1)}"/>`; }
-    const car = (x, c) => `<rect x="${x}" y="-38" width="150" height="34" rx="4" fill="${c}"/><rect x="${x}" y="-24" width="150" height="5" fill="#066E3C"/><rect x="${x+8}" y="-34" width="134" height="8" rx="2" fill="#5b6b7a"/><circle cx="${x+24}" cy="-2" r="6" fill="#222"/><circle cx="${x+126}" cy="-2" r="6" fill="#222"/>`;
+    const car = (x, c) => `<rect x="${x}" y="-38" width="150" height="34" rx="4" fill="${c}"/><rect x="${x}" y="-24" width="150" height="5" fill="#006f3b"/><rect x="${x+8}" y="-34" width="134" height="8" rx="2" fill="#5b6b7a"/><circle cx="${x+24}" cy="-2" r="6" fill="#222"/><circle cx="${x+126}" cy="-2" r="6" fill="#222"/>`;
     const train = `<g>${car(0,'#c9ced4')}${car(160,'#c9ced4')}${car(320,'#c9ced4')}
-      <path d="M480 -4 V-44 H600 Q630 -40 640 -4Z" fill="#d6dbe0"/><rect x="480" y="-30" width="160" height="6" fill="#F5BF31"/><rect x="590" y="-40" width="26" height="12" rx="2" fill="#5b6b7a"/><circle cx="510" cy="-2" r="7" fill="#222"/><circle cx="600" cy="-2" r="7" fill="#222"/>
+      <path d="M480 -4 V-44 H600 Q630 -40 640 -4Z" fill="#d6dbe0"/><rect x="480" y="-30" width="160" height="6" fill="#f9b725"/><rect x="590" y="-40" width="26" height="12" rx="2" fill="#5b6b7a"/><circle cx="510" cy="-2" r="7" fill="#222"/><circle cx="600" cy="-2" r="7" fill="#222"/>
       <circle cx="642" cy="-14" r="4" fill="#fff6b0"/>
       ${reduced?'':'<animateTransform attributeName="transform" type="translate" values="-900 0;2600 0" dur="32s" repeatCount="indefinite"/>'}</g>`;
     return ridge([[0,690],[80,660],[160,630],[220,595],[260,605],[320,565],[380,580],[440,548],[500,568],[560,592],[640,622],[760,652],[900,668],[1100,662],[1250,642],[1350,652],[1600,672]], 'far')
       + `<rect x="-400" y="700" width="2400" height="210" style="fill:var(--ground)"/>`
-      + `<g transform="translate(0 727)"><path d="M-400 0 H2000" style="stroke:var(--near)" stroke-width="3"/>${train}</g>`
-      + campusBldg(700, 712, .55)
+      + `<g transform="translate(0 727)"><path d="M-400 0 H2000" style="stroke:var(--wood)" stroke-width="3"/>${train}</g>`
+      + palo(520, 714, .6) + palo(1010, 714, .6)
+      + campusBldg('fins', 770, 714, .56, 1120)
       + `<g style="stroke:var(--field)" stroke-width="22" stroke-linecap="butt">${rows}</g>`
       + `<rect x="-400" y="700" width="2400" height="14" style="fill:var(--ground2)"/>`
       + `<path d="M-400 772 C200 760 600 786 1000 770 S1600 762 2000 772 L2000 782 C1600 772 1300 796 1000 780 S300 772 -400 784Z" style="fill:var(--water)" opacity=".9"/>`
@@ -568,21 +616,21 @@ const SCENES = {
     const poly = p => `M${pts(p)}Z`;
     let strata = ''; for (let y = 200; y < 900; y += 42) strata += `<rect x="0" y="${y}" width="1600" height="15"/>`;
     let benches = ''; for (let i = 0; i < 6; i++) benches += `<path d="M${1310-i*14} ${370+i*24} h${190+i*28}"/>`;
-    const tree = (x, b, r) => `<g><path d="M${x} ${b} V${b-r*1.4}" style="stroke:var(--near)" stroke-width="${r/4}"/><g style="fill:var(--tree)"><circle cx="${x}" cy="${b-r*1.6}" r="${r}"/><circle cx="${x-r*.8}" cy="${b-r*1.2}" r="${r*.7}"/><circle cx="${x+r*.8}" cy="${b-r*1.25}" r="${r*.72}"/></g></g>`;
-    const sheep = `<g transform="translate(420 412)" style="fill:var(--near)"><ellipse cx="0" cy="-16" rx="22" ry="11"/><path d="M14 -22 L26 -36 L32 -32 L22 -18Z"/><circle cx="29" cy="-36" r="6"/>
-      <path d="M26 -42 a8 8 0 1 1 -4 12" fill="none" style="stroke:#c9b48a" stroke-width="4"/><path d="M-14 -8 V2 M-6 -8 V2 M8 -8 V2 M15 -8 V2" style="stroke:var(--near)" stroke-width="4"/></g>`;
+    const tree = (x, b, r) => `<g><path d="M${x} ${b} V${b-r*1.4}" style="stroke:var(--wood)" stroke-width="${r/4}"/><g style="fill:var(--tree)"><circle cx="${x}" cy="${b-r*1.6}" r="${r}"/><circle cx="${x-r*.8}" cy="${b-r*1.2}" r="${r*.7}"/><circle cx="${x+r*.8}" cy="${b-r*1.25}" r="${r*.72}"/></g></g>`;
+    const sheep = `<g transform="translate(420 412)" style="fill:var(--wood)"><ellipse cx="0" cy="-16" rx="22" ry="11"/><path d="M14 -22 L26 -36 L32 -32 L22 -18Z"/><circle cx="29" cy="-36" r="6"/>
+      <path d="M26 -42 a8 8 0 1 1 -4 12" fill="none" style="stroke:#c9b48a" stroke-width="4"/><path d="M-14 -8 V2 M-6 -8 V2 M8 -8 V2 M15 -8 V2" style="stroke:var(--wood)" stroke-width="4"/></g>`;
     return ridge([[0,600],[500,600],[560,560],[700,555],[760,600],[900,590],[960,545],[1100,545],[1160,600],[1600,600]], 'far')
       + `<rect x="-400" y="620" width="2400" height="290" style="fill:var(--ground)"/>`
       + `<path d="M790 640 C830 680 760 720 800 760 S760 840 790 905 L880 905 C850 840 885 790 845 750 S865 680 815 640Z" style="fill:var(--water)"/>`
       + `<g stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M805 700 h10"><animate attributeName="opacity" values="0;1;0" dur="2.5s" repeatCount="indefinite"/></path><path d="M812 780 h14"><animate attributeName="opacity" values="1;0;1" dur="3s" repeatCount="indefinite"/></path><path d="M818 860 h18"><animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/></path></g>`
-      + campusBldg(890, 668, .45)
+      + campusBldg('adobe', 893, 668, .42)
       + tree(735, 735, 26) + tree(895, 760, 30) + tree(705, 860, 34) + tree(930, 870, 28)
       + `<clipPath id="wclip"><path d="${poly(L)} ${poly(R)}"/></clipPath>`
       + `<path d="${poly(L)}" style="fill:var(--rock)"/><path d="${poly(R)}" style="fill:var(--rock)"/>`
       + `<g clip-path="url(#wclip)" style="fill:var(--rock2)" opacity=".55">${strata}</g>`
       + `<g style="stroke:#b87333" stroke-width="7" opacity=".75">${benches}</g>`
       + sheep
-      + saguaro(560, 640, 90, 10) + saguaro(1060, 660, 80, 9, true);
+      + saguaro(575, 532, 90, 10) + saguaro(1062, 553, 80, 9, true);
   },
 };
 
@@ -593,11 +641,11 @@ function setSky(key){
   const next = skyFront === 'A' ? $('#skyB') : $('#skyA'), cur = skyFront === 'A' ? $('#skyA') : $('#skyB');
   next.style.background = SKIES[key]; next.style.opacity = 1; cur.style.opacity = 0; skyFront = skyFront === 'A' ? 'B' : 'A';
 }
-const CLOUD_SVG = `<svg viewBox="0 0 200 90"><g fill="currentColor"><circle cx="60" cy="55" r="28"/><circle cx="95" cy="40" r="36"/><circle cx="135" cy="52" r="28"/><rect x="40" y="55" width="120" height="28" rx="14"/></g></svg>`;
+const CLOUD_SVG = `<svg viewBox="0 0 200 90"><g fill="currentColor"><rect x="10" y="46" width="180" height="36" rx="18"/><rect x="52" y="16" width="92" height="46" rx="23"/></g></svg>`;
 let lastClouds = '';
 function setClouds(vs, tone){
   const n = {clear:1, partly:5, cloudy:10, fog:8, rain:11, snow:10, storm:13}[vs.cat] ?? 3;
-  const col = {day:'#ffffff', golden:'#f8c6a8', night:'#4a4a72', grey:'#d3d8de', storm:'#555c6a', dusty:'#caa47a'}[tone];
+  const col = {day:'#fffbf2', golden:'#f9d9a8', night:'#35505f', grey:'#dfe2df', storm:'#4d5a60', dusty:'#d9b277'}[tone];
   const key = `${n}|${col}|${Math.round(vs.wind/5)}`; if (key === lastClouds) return; lastClouds = key;
   const op = vs.cat === 'clear' ? .6 : .92;
   $('#clouds').innerHTML = Array.from({length:n}, () => {
@@ -616,10 +664,7 @@ function setOrb(vs, tone){
     svg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="mg"><stop offset="55%" stop-color="#fffbe6" stop-opacity=".35"/><stop offset="100%" stop-color="#fffbe6" stop-opacity="0"/></radialGradient></defs>
       <circle cx="50" cy="50" r="50" fill="url(#mg)"/><g transform="translate(24 24) scale(.52)">${moonShape(moonInfo(Date.now()).p, '#f4efd8', 'rgba(20,24,60,.6)')}</g></svg>`;
   } else {
-    const c = tone === 'golden' ? '#ff9a3c' : tone === 'dusty' ? '#f0b070' : '#ffd84a';
-    svg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="sg"><stop offset="40%" stop-color="${c}" stop-opacity=".55"/><stop offset="100%" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
-      <circle cx="50" cy="50" r="50" fill="url(#sg)"/><g class="rays" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".8">${Array.from({length:12},(_,i)=>`<line x1="50" y1="6" x2="50" y2="16" transform="rotate(${i*30} 50 50)"/>`).join('')}</g>
-      <circle cx="50" cy="50" r="24" fill="${tone==='golden'?'#ffb347':'#fff1a8'}"/></svg>`;
+    svg = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f9b725" opacity=".22"/><circle cx="50" cy="50" r="36" fill="${tone === 'dusty' ? '#f0c070' : '#f9b725'}"/></svg>`;
   }
   el.innerHTML = `<div class="orb" style="left:${left}%;top:${top}%;opacity:${tone==='dusty'?.55:1}">${svg}</div>`;
 }
@@ -707,7 +752,7 @@ function frame(t){ const dt = Math.min(50, t - lastT)/16.67; lastT = t; draw(t, 
 function vaqueros(){
   showToast('<b>Go Vaqueros!</b> 🤠 Green &amp; gold forever.');
   if (reduced) return;
-  const cols = ['#066E3C','#F5BF31','#ffffff','#0a8f4f','#ffd866'];
+  const cols = ['#006f3b','#f9b725','#ffffff','#672111','#236fa0'];
   for (let i = 0; i < 220; i++) confetti.push({x:W/2 + rand(-60,60), y:H*.35, vx:rand(-11,11), vy:rand(-14,-4), w:rand(6,12), h:rand(4,8), r:rand(0,6), vr:rand(-.3,.3), c:cols[i%cols.length]});
 }
 
@@ -799,7 +844,7 @@ function applyVisuals(vs){
   setFx({rain: vs.cat === 'rain' ? .6 : vs.cat === 'storm' ? 1 : 0, snow: vs.cat === 'snow' ? 1 : 0, dust: vs.dusty ? 1 : 0,
     stars: night && !overcast, storm: vs.cat === 'storm', heat: !night && vs.temp >= 100 && !vs.dusty, wind: vs.wind});
   setCritters(vs);
-  document.querySelector('meta[name=theme-color]').content = night ? '#04492a' : '#066E3C';
+  document.querySelector('meta[name=theme-color]').content = night ? '#003f24' : '#006f3b';
 }
 
 /* ================= Data ================= */
@@ -861,7 +906,7 @@ function renderHero(c, d, vs){
   }
   const cur = d.current, day = cur.is_day === 1, dd = d.daily;
   const pills = [];
-  if (vs.preview) pills.push(`<span class="pill preview">Preview: ${esc(vs.label)} · <button class="linkbtn" id="backLive" style="color:#1f2a12">back to live</button></span>`);
+  if (vs.preview) pills.push(`<span class="pill preview">Preview: ${esc(vs.label)} · <button class="linkbtn" id="backLive" style="color:#262a25">back to live</button></span>`);
   if (cur.relative_humidity_2m <= 12) pills.push('<span class="pill">💧 Single-digit humidity: lip balm recommended</span>');
   if (dd.uv_index_max[0] >= 8) pills.push('<span class="pill">🧴 Very high UV: sunscreen is part of the dress code</span>');
   if (cur.temperature_2m >= 105) pills.push('<span class="pill">🥵 Excessive heat: limit time outdoors</span>');
@@ -894,7 +939,7 @@ function renderStats(d){
   $('#stats').innerHTML =
     st('Feels like', T(c.apparent_temperature) + '°', c.apparent_temperature > c.temperature_2m + 2 ? 'Warmer than it reads' : c.apparent_temperature < c.temperature_2m - 2 ? 'Cooler than it reads' : 'About what it reads') +
     st('Humidity', Math.round(c.relative_humidity_2m) + '%', c.relative_humidity_2m < 20 ? 'Classic desert dry' : c.relative_humidity_2m > 60 ? 'Muggy for AZ' : 'Comfortable') +
-    st('Wind', `<svg class="arrow" viewBox="0 0 24 24" style="transform:rotate(${c.wind_direction_10m + 180}deg)"><path d="M12 2 L18 20 L12 16 L6 20Z" fill="#F5BF31"/></svg>${spd(c.wind_speed_10m)}`, `From the ${dir} · gusts ${spd(c.wind_gusts_10m)}`) +
+    st('Wind', `<svg class="arrow" viewBox="0 0 24 24" style="transform:rotate(${c.wind_direction_10m + 180}deg)"><path d="M12 2 L18 20 L12 16 L6 20Z" fill="#f9b725"/></svg>${spd(c.wind_speed_10m)}`, `From the ${dir} · gusts ${spd(c.wind_gusts_10m)}`) +
     st('UV index', Math.round(dd.uv_index_max[0]), uvLabel(dd.uv_index_max[0]) + ' (daily max)') +
     st('Rain chance', (dd.precipitation_probability_max[0] ?? 0) + '%', (dd.precipitation_probability_max[0] ?? 0) < 10 ? 'Leave the umbrella' : 'Keep an umbrella handy') +
     st('Sunrise', fmtTime(pl(dd.sunrise[0])).replace(' ', '&nbsp;'), 'Sunset ' + fmtTime(pl(dd.sunset[0])));
@@ -909,7 +954,7 @@ function renderHourly(d){
   const line = idx.map((_, k) => `${X(k).toFixed(1)},${Y(temps[k]).toFixed(1)}`).join(' ');
   el.innerHTML = `<svg class="chart" viewBox="0 0 ${W2} ${H2}" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="${tempColor(temps[0])}"/><stop offset="1" stop-color="${tempColor(temps[n-1])}"/></linearGradient>
-      <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5BF31" stop-opacity=".35"/><stop offset="1" stop-color="#F5BF31" stop-opacity="0"/></linearGradient></defs>
+      <linearGradient id="hf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9b725" stop-opacity=".35"/><stop offset="1" stop-color="#f9b725" stop-opacity="0"/></linearGradient></defs>
       <polygon points="${X(0)},${H2} ${line} ${X(n-1)},${H2}" fill="url(#hf)"/>
       <polyline points="${line}" fill="none" stroke="url(#hg)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
     <div class="hrow" style="grid-template-columns:repeat(${n},1fr)">${idx.map((i, k) => {

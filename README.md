@@ -1,20 +1,20 @@
 # CAC Campus Weather
 
-Live weather for all five Central Arizona College campuses, in CAC green and gold, with an animated desert scene for each campus.
+Live weather for all five Central Arizona College campuses, in CAC green and gold, with an animated paper-cut desert scene and campus building for each campus.
 
 | Campus | City | Scene |
 | --- | --- | --- |
-| Signal Peak | Coolidge | Peak with a blinking radio tower, Casa Grande Ruins "Great House" |
-| Superstition Mountain | Apache Junction | Superstition cliffs, Weaver's Needle, Lost Dutchman gold glints |
-| San Tan | San Tan Valley | Saguaro forest, ranch windmill and fence |
-| Maricopa | Maricopa | Cotton fields, canal, palms and a passing train |
-| Aravaipa | Winkelman | Red canyon, river, copper-mine terraces, bighorn sheep |
+| Signal Peak | Coolidge | Stucco arcade with a clock tower, peak with a blinking radio tower, Casa Grande Ruins "Great House" |
+| Superstition Mountain | Apache Junction | Folded copper-roof hall, Superstition cliffs, Weaver's Needle, Lost Dutchman gold glints |
+| San Tan | San Tan Valley | Glass hall with a long swept white roof, saguaros, ranch windmill and fence |
+| Maricopa | Maricopa | Rammed-earth and rusted-steel hall with glass fins, cotton fields, canal, palms and a passing train |
+| Aravaipa | Winkelman | Small adobe arcade, red canyon, river, copper-mine terraces, bighorn sheep |
 
 ## Run it
 
 Open `index.html` in Chrome or Edge. There's nothing to install and no API key. Weather comes from [Open-Meteo](https://open-meteo.com/) and refreshes every 10 minutes.
 
-To host it, copy `index.html` and `snapshot.js` to any static web server (GitHub Pages works). Keep both files in the same folder.
+To host it, copy `index.html`, `snapshot.js` and the `assets` folder to any static web server (GitHub Pages works). Keep them together in the same folder.
 
 ## Features
 
@@ -43,8 +43,10 @@ You can run it on a schedule (for example with Windows Task Scheduler) to keep t
 
 ## Notes
 
-- Brand colors (#066E3C green, #F5BF31 gold) came from a third-party logo site and still need to be checked against CAC's official brand standards. They're defined at the top of the `<style>` block in `index.html`.
-- The "CAC" badge is a text stand-in for the official logo.
+- Colors, fonts, square shapes and the logo follow the CAC Design System, which was measured from centralaz.edu. The brand values are at the top of the `<style>` block in `index.html`.
+- `assets/cac-logo-on-dark.png` is the official logo file for dark grounds. Don't recolor, stretch or redraw it.
+- The scenery, night lighting and zigzag band come from the CAC Desert Daze film. Its palette is the `PAPER` block in `index.html`.
+- The buildings are simplified drawings. Maricopa's matches the materials of the real campus. Which building belongs to Signal Peak, Superstition Mountain and San Tan is a guess, and the Aravaipa building is invented. To swap them, change the first value in each `campusBldg(...)` call.
 - Campus coordinates are approximate, which is fine for weather.
 
 Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed CC BY 4.0.
