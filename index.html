@@ -367,7 +367,7 @@ input[type=range]{width:100%;accent-color:var(--gold);margin:.5rem 0 .8rem}
 /* ================= Config ================= */
 const CAMPUSES = [
   {id:'signal-peak', short:'Signal Peak', name:'Signal Peak Campus', city:'Coolidge', lat:32.9409, lon:-111.4856, tag:'The flagship campus', scene:'signal',
-   fact:'Just down the road in Coolidge is Casa Grande Ruins National Monument: a Hohokam "Great House" built around 1350 and sheltered by its iconic steel canopy since 1932. Spot it in the scene, along with a blinking radio tower on the peak.'},
+   fact:'Just down the road in Coolidge is Casa Grande Ruins National Monument: a Hohokam "Great House" built around 1350 and sheltered by its iconic steel canopy since 1932. Spot it in the scene.'},
   {id:'superstition', short:'Superstition Mtn', name:'Superstition Mountain Campus', city:'Apache Junction', lat:33.4085, lon:-111.5585, tag:'In the shadow of legend', scene:'superstition',
    fact:'The Superstition Mountains guard the legend of the Lost Dutchman\'s Gold Mine. People have searched for it since the 1890s and nobody has found it yet. Watch the cliffs for golden glints. Weaver\'s Needle is the spire out front.'},
   {id:'san-tan', short:'San Tan', name:'San Tan Campus', city:'San Tan Valley', lat:33.1714, lon:-111.5719, tag:'Saguaro country', scene:'santan',
@@ -548,8 +548,6 @@ const SCENES = {
     return ridge([[0,640],[250,630],[420,600],[480,560],[510,505],[530,470],[545,430],[560,445],[568,480],[590,495],[605,470],[622,478],[650,540],[720,590],[900,620],[1200,630],[1600,620]], 'far')
       + ridge([[0,720],[300,700],[560,650],[700,560],[800,470],[850,432],[880,415],[910,430],[960,470],[1060,560],[1200,640],[1400,690],[1600,700]], 'mid')
       + shape('M880 415 L850 432 L800 470 L700 560 L560 650 L640 690 L760 600 L830 520 L862 470 Z','midlit') + shape('M545 430 L530 470 L510 505 L480 560 L430 600 L520 590 L540 520 Z','hill')
-      + `<g style="stroke:var(--wood)" stroke-width="3" fill="none"><path d="M871 418 L880 330 L889 418 M874 396 h12 M876 374 h8 M878 352 h4"/></g>
-         <circle cx="880" cy="327" r="6" fill="#ff3b3b">${reduced?'':'<animate attributeName="opacity" values="1;1;.1;.1;1" dur="1.6s" repeatCount="indefinite"/>'}</circle>`
       + sridge([[0,800],[200,770],[450,790],[700,762],[1000,785],[1300,760],[1600,790]], 'near')
       + ground(815)
       + campusBldg('clock', 745, 832, .74, 530)

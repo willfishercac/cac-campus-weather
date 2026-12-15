@@ -4,7 +4,7 @@ Live weather for all five Central Arizona College campuses, in CAC green and gol
 
 | Campus | City | Scene |
 | --- | --- | --- |
-| Signal Peak | Coolidge | Stucco arcade with a clock tower, peak with a blinking radio tower, Casa Grande Ruins "Great House" |
+| Signal Peak | Coolidge | Stucco arcade with a clock tower, desert peak, Casa Grande Ruins "Great House" |
 | Superstition Mountain | Apache Junction | Folded copper-roof hall, Superstition cliffs, Weaver's Needle, Lost Dutchman gold glints |
 | San Tan | San Tan Valley | Glass hall with a long swept white roof, saguaros, ranch windmill and fence |
 | Maricopa | Maricopa | Rammed-earth and rusted-steel hall with glass fins, cotton fields, canal, palms and a passing train |
